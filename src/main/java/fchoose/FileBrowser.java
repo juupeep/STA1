@@ -1,7 +1,7 @@
 package fchoose;
 /*
  This class tests out how the file chooser in javafx can be implemented 
- to allow the users of the STA to upload '.xlsx' files to the GUI [FM]. 
+ to allow the users of the STA to upload '.csv' files to the GUI [FM]. 
  Here however, for testing purposes we will simply open the file 
  to show case successful utilization of the file chooser function [FM]. 
  @author Fariha Mahmood 3786179 - [FM].
@@ -30,7 +30,7 @@ public class FileBrowser extends Application{
 	//Interacts with the user's operating system. [FM].
 	private Desktop desktop = Desktop.getDesktop();
 	
-	//Button to open the file directories to be able to choose the '.xlsx' file [FM].
+	//Button to open the file directories to be able to choose the '.csv' file [FM].
 	private Button choose;
 	
 	//Navigation of the file directories [FM].
@@ -50,17 +50,17 @@ public class FileBrowser extends Application{
 		choose = new Button("Select Transcript");
 		choose.setOnAction(this::chooseAction);
 		
-		//Limiting the file choosing to only '.xlsx' files [FM].
+		//Limiting the file choosing to only '.csv' files [FM].
 		fileChooser.getExtensionFilters().add(
-			new FileChooser.ExtensionFilter("Excel Files (*.xlsx)", "*.xlsx"));
+			new FileChooser.ExtensionFilter("CSV Files (*.csv)", "*.csv"));
 		
-		under = new Text("Allowed extensions: '*xlsx'");
+		under = new Text("Allowed extensions: '*.csv'");
 	}
 	
 	//Method used in the chooseAction event to handle exceptions when trying to open the file [FM].
 	public void openFile(File file) {
 		try {
-			//Opening the '.xlsx' file on the users operating system [FM].
+			//Opening the '.csv' file on the users operating system [FM].
 			desktop.open(file);
 			under.setText("Successfully opened file");
 		}
@@ -71,14 +71,14 @@ public class FileBrowser extends Application{
 		}
 	}
 	
-	//Event after clicking the button to upload the '.xlsx' file [FM]. 
+	//Event after clicking the button to upload the '.csv' file [FM]. 
 	public void chooseAction(ActionEvent e) {
 		//Opens the file directory navigation [FM].
 		File selectedFile = fileChooser.showOpenDialog(primaryStage);
-		if(selectedFile != null && selectedFile.getName().endsWith(".xlsx")){
+		if(selectedFile != null && selectedFile.getName().endsWith(".csv")){
 			openFile(selectedFile);
 		}
-		else if(!selectedFile.getName().endsWith(".xlsx")) {
+		else if(!selectedFile.getName().endsWith(".csv")) {
 			under.setText("Wrong file type");
 		}
 	}
