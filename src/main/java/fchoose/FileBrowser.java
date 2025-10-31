@@ -2,16 +2,14 @@ package fchoose;
 /*
  This class tests out how the file chooser in javafx can be implemented 
  to allow the users of the STA to upload '.csv' files to the GUI [FM]. 
- Here however, for testing purposes we will simply open the file 
+ Here however, for testing purposes we will simply open the file on the system
  to show case successful utilization of the file chooser function [FM]. 
  @author Fariha Mahmood 3786179 - [FM].
  @author Adeeba Ahmed 3783784 - [ADA].
 */
 
 //[FM]
-import java.awt.Desktop;
 import java.io.File;
-import java.io.IOException;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.stage.FileChooser;
@@ -27,9 +25,6 @@ public class FileBrowser extends Application{
 	//These attributes are outside the start method so that the action of 
 	//clicking the button can be done outside the start method [FM].
 	
-	//Interacts with the user's operating system. [FM].
-	private Desktop desktop = Desktop.getDesktop();
-	
 	//Button to open the file directories to be able to choose the '.csv' file [FM].
 	private Button choose;
 	
@@ -43,6 +38,8 @@ public class FileBrowser extends Application{
 	
 	@Override 
 	public void start(Stage primaryStage) {
+		this.primaryStage = primaryStage;
+		
 		primaryStage.setTitle("File Chooser Test");
 		fileChooser = new FileChooser();
 		
@@ -60,7 +57,7 @@ public class FileBrowser extends Application{
 		GridPane pane = new GridPane();
 		pane.setPadding(new Insets(5));
 		pane.setHgap(5);
-		pane.setVgap(5);
+		pane.setVgap(8);
 		
 		//Adding the button to the Grid [ADA].
 		pane.add(choose, 0, 0);
@@ -80,17 +77,17 @@ public class FileBrowser extends Application{
 		primaryStage.show();
 	}
 	
-	//Method used in the chooseAction event to handle exceptions when trying to open the file [FM].
+	//[FA]
+	//Method used in the chooseAction event to open the file on the users system [FM].
 	public void openFile(File file) {
-		try {
-			//Opening the '.csv' file on the users operating system [FM].
-			desktop.open(file);
+		if(file.exists()){
+			//Opening the '.csv' file on the users system [FM].
+			getHostServices().showDocument(file.toURI().toString());
 			under.setText("Successfully opened file");
 		}
-		catch(IOException e) {
-			//Could not open file, set text in GUI to let user know [FM].
-			under.setText("Error opening the file");
-			e.printStackTrace();
+		else {
+			//Display message of that file does not exist on the GUI [FM].
+			under.setText("File does not exist");
 		}
 	}
 	
@@ -102,10 +99,12 @@ public class FileBrowser extends Application{
 			openFile(selectedFile);
 		}
 		else if(!selectedFile.getName().endsWith(".csv")) {
+			//If the user brute forces a file, the GUI will display a wrong file type message [FM].
 			under.setText("Wrong file type");
 		}
 	}
 	
+	//To be able to run and test the program on Eclipse. Does not serve any other purpose [FM].
 	public static void main(String[] args) {
 		launch(args);
 	}
