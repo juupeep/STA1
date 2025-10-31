@@ -16,7 +16,7 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.stage.FileChooser;
 import javafx.scene.Scene;
-import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.control.Button;
 import javafx.scene.text.Text;
 import javafx.event.ActionEvent;
@@ -55,6 +55,29 @@ public class FileBrowser extends Application{
 			new FileChooser.ExtensionFilter("CSV Files (*.csv)", "*.csv"));
 		
 		under = new Text("Allowed extensions: '*.csv'");
+		
+		//[ADA]
+		GridPane pane = new GridPane();
+		pane.setPadding(new Insets(5));
+		pane.setHgap(5);
+		pane.setVgap(5);
+		
+		//Adding the button to the Grid [ADA].
+		pane.add(choose, 0, 0);
+		pane.add(under, 0, 1);
+
+		//Using static GridPane Methods to centralize the Button and Text [ADA].
+		GridPane.setHalignment(choose, HPos.CENTER);
+		GridPane.setValignment(choose, VPos.CENTER);
+		GridPane.setHalignment(under, HPos.CENTER);
+		GridPane.setValignment(under, VPos.CENTER);
+		
+		//Aligning the table to the center of the GUI [ADA]. 
+		pane.setAlignment(Pos.CENTER);
+		
+		Scene sc = new Scene(pane, 350, 150); 
+		primaryStage.setScene(sc);
+		primaryStage.show();
 	}
 	
 	//Method used in the chooseAction event to handle exceptions when trying to open the file [FM].
@@ -81,5 +104,9 @@ public class FileBrowser extends Application{
 		else if(!selectedFile.getName().endsWith(".csv")) {
 			under.setText("Wrong file type");
 		}
+	}
+	
+	public static void main(String[] args) {
+		launch(args);
 	}
 }
