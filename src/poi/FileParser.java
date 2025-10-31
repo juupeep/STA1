@@ -15,8 +15,7 @@ public class FileParser {
 	public static void main(String[] args) {
 		
 		//Areebah [ara]:
-		Integer idTag = 01; 
-		HashMap< Integer, ArrayList<String>> transcript = new HashMap<Integer, ArrayList<String>>();
+		HashMap< ArrayList<String>, String> courseConfig = new HashMap<ArrayList<String>, String>();
 		
 		//Alfy [als]:
 		String fileName = "/home1/ugrads/n7kqy/CS2043/project/repos/sta-t07/src/poi/Default Configuration.xlsx";
@@ -96,20 +95,14 @@ public class FileParser {
 					} //end of parsing through cells for one row 
 					
 					//General debugging: checking if every course row is stored right
-					System.out.println("Debug: " + courseList + Area);
+					//System.out.println("Debug: " + courseList + Area);
 					
-					// !! ara: Implement and store the course string into the ArrayList
-					
-					
-					
+					//ara: stored into HashMap for course list and area (key, value) pair
+					courseConfig.put(courseList, Area);
 					
 				}//end of parsing through one row of the sheet 
-				
-				
+	
 			}//end of looping through sheets
-			
-			
-			//!! ara: Implement storing into the HashMap for course list and area (key, value) pair 
 			
 			workbook.close();
 			fin.close();
@@ -122,11 +115,21 @@ public class FileParser {
 		}
 		
 		catch(IOException e) {
-			e.printStackTrace();
-			
+			e.printStackTrace();	
 		}
 		
-		//!! ara: Print the Hashmap 
-		
+		//ara: printing the HashMap 
+		for (ArrayList<String> course : courseConfig.keySet()) {
+			System.out.println("CourseNum: " + course.get(0) + ", Area: " +
+				courseConfig.get(course));
+            
+			//ara: if there are no replacements print none
+			if (course.size() > 1) {
+				System.out.println("Replacments: " +  course.subList(1, course.size()));
+			} 
+			else {
+				System.out.println("Replacements: none");
+			}
+		}
 	}
 }
