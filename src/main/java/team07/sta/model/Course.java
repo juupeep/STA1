@@ -51,17 +51,15 @@ public class Course {
     public String getTransferFlags() {
     	 return transferFlags;
     }
+     
+    public String stringTranscript() {
+        return String.format("%s | %s | %s", term, campus, courseNum);
+    }
     
     @Override
     public String toString() {
         return String.format("Course[%s - %s | %d credits | Grade=%s | Campus=%s | Term=%s | Transfer=%b]",
-                courseNum,
-                title,
-                creditHours,
-                letterGrade,
-                campus,
-                term,
-                transferFlags );
+                courseNum, title, creditHours, letterGrade, campus, term, transferFlags );
     }
 }
 
