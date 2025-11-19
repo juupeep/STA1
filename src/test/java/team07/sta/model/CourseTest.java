@@ -17,10 +17,10 @@ class CourseTest {
 
     @Test
     public void testConstructorAndGetters() {
-    	// created a Course instance using the defined constants 
+    	// created a Course instance using the defined constants.
         Course course = new Course(TERM, CAMPUS, COURSE_NUM, TITLE, LETTER_GRADE, CREDIT_HOURS, TRANSFER_FLAGS);
 
-        //verify that each getter returns the correct value passed to the constructor
+        //verify that each getter returns the correct value passed to the constructor.
         assertEquals(TERM, course.getTerm());
         assertEquals(CAMPUS, course.getCampus());
         assertEquals(COURSE_NUM, course.getCourseNum());
@@ -32,10 +32,10 @@ class CourseTest {
 
     @Test
     public void testEmptyTransferFlags() {
-    	//creates a course object with an empty string for transfer flags
+    	//creates a course object with an empty string for transfer flags.
         Course course = new Course("2020W", "SJ", "MATH1013", "Calculus", "B+", 4, "");
         
-        //validates that an emphy flag is stored correctly
+        //validates that an empty flag is stored correctly.
         assertEquals("", course.getTransferFlags());
     }
 
@@ -43,7 +43,7 @@ class CourseTest {
     public void testStringTranscriptFormatsCorrectly() {
         Course course = new Course(TERM, CAMPUS, COURSE_NUM, TITLE, LETTER_GRADE, CREDIT_HOURS, TRANSFER_FLAGS);
 
-        //validates that the stringTranscript() method formats the output correctly
+        //validates that the stringTranscript() method formats the output correctly.
         String expected = String.format("%s | %s | %s", TERM, CAMPUS, COURSE_NUM);
 
         assertEquals(expected, course.stringTranscript());
