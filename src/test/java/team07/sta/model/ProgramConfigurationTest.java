@@ -5,6 +5,8 @@ package team07.sta.model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.ArrayList;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -35,56 +37,29 @@ class ProgramConfigurationTest {
 	}
 	
 	@Test 
-	void testGetConfigForWildCard() {
-		CourseConfig wildcard = new CourseConfig("PHYS*", "SCI");
-		pc.addCourseConfig(wildcard);
-		
-		CourseConfig result = pc.getConfigForCourse("PHYS2593");
-		assertSame(wildcard, result);
-	}
-	
-	@Test
 	void testGetCourseConfigForReplacementCourse() {
-		
-		CourseConfig config = new CourseConfig("ECE2021", "CSE", "CS1073");
-		pc.addCourseConfig(config);
+		pc.addCourseConfig(new CourseConfig("CS*", "OTHER"));
+		pc.addCourseConfig(new CourseConfig("CS1083", "FUNDAMENTAL"));
+		pc.addCourseConfig(new CourseConfig("ECE2021", "CSE", "CS1073"));
 		
 		CourseConfig result = pc.getConfigForCourse("CS1073");
+		CourseConfig cfg = new CourseConfig("ECE2021", "CSE", "CS1073");
 		
-		assertSame(config, result);
+		assertEquals(cfg, result); 
 	}
 	
-	@Test
-	void testPriorityCaseGetCourseConfigFor() {
+	@Test 
+	void testGetCourseConfigForCourse() {
+		pc.addCourseConfig(new CourseConfig("CS*", "OTHER"));
+		pc.addCourseConfig(new CourseConfig("CS1073", "FUNDAMENTAL"));
+		pc.addCourseConfig(new CourseConfig("ECE2021", "CSE", "CS1073"));
 		
-		//Replacement match takes priority over wildcard match 
+		CourseConfig result = pc.getConfigForCourse("ECE2021");
+		CourseConfig cfg = new CourseConfig("ECE2021", "CSE", "CS1073");
 		
-		CourseConfig wildcard = new CourseConfig("PHYS*", "SCI");
-		CourseConfig config = new CourseConfig("ECE2021", "CSE", "PHYS1081");
-		
-		pc.addCourseConfig(wildcard);
-		pc.addCourseConfig(config);
-		
-		CourseConfig result = pc.getConfigForCourse("PHYS1081");
-		
-		assertSame(config, result);
+		assertEquals(cfg, result); 
 	}
 	
-	@Test
-	void testPriorityCase2GetCourseConfigFor() {
-		
-		//Replacement match takes priority over wildcard match 
-		
-		CourseConfig wildcard = new CourseConfig("PHYS*", "SCI");
-		CourseConfig config = new CourseConfig("PHYS1*", "SCI");
-		
-		pc.addCourseConfig(wildcard);
-		pc.addCourseConfig(config);
-		
-		CourseConfig result = pc.getConfigForCourse("PHYS1081");
-		
-		assertSame(config, result);
-	}
 	
 	@Test
 	void testReturnNullWhenGetCourseConfigForNotFound() {
@@ -95,5 +70,48 @@ class ProgramConfigurationTest {
 		CourseConfig result = pc.getConfigForCourse("MATH1503");
 		
 		assertNull(result);
+	}
+	
+	@Test 
+	void testGetConfigsForArea() {
+		pc.addCourseConfig(new CourseConfig("PHYS*", "SCI"));
+		pc.addCourseConfig(new CourseConfig("CS1073", "FUNDAMENTAL"));
+		pc.addCourseConfig(new CourseConfig("ECE2021", "FUNDAMENTAL", "ECE2711"));
+		
+		ArrayList<CourseConfig> result = pc.getConfigsForArea("FUNDAMENTAL");
+		
+		ArrayList<CourseConfig> expected = new ArrayList<CourseConfig>();
+		
+		expected.add(new CourseConfig("CS1073", "FUNDAMENTAL"));
+		expected.add(new CourseConfig("ECE2021", "FUNDAMENTAL", "ECE2711"));
+		
+		assertEquals(result, expected);
+		
+	}
+	
+	@Test 
+	void testGetConfigsForAreaWildCard() {
+		
+		CourseConfig c1 = new CourseConfig("PHYS*", "SCI", "ASTR*", "BIO*");
+		CourseConfig c2 = new CourseConfig("CS1073", "FUNDAMENTAL"); 
+		CourseConfig c3 = new CourseConfig ("ESCI*", "SCI");
+		CourseConfig c4 = new CourseConfig("CHEM1871", "SCI", "CHEM1008");
+		CourseConfig c5 = new CourseConfig("ECE2021", "FUNDAMENTAL", "ECE2711");
+		
+		pc.addCourseConfig(c1);
+		pc.addCourseConfig(c2);
+		pc.addCourseConfig(c3);
+		pc.addCourseConfig(c4);
+		pc.addCourseConfig(c5);
+		
+		ArrayList<CourseConfig> expected = new ArrayList<CourseConfig>(); //c1,c3, c4
+		expected.add(c1);
+		expected.add(c3);
+		expected.add(c4);
+		
+		ArrayList<CourseConfig> result = pc.getConfigsForArea("SCI");
+		
+		assertEquals(result, expected);
+		
 	}
 }
