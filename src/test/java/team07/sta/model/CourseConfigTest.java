@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 class CourseConfigTest {
 	
-	//Deep Copy of Replacements testing
+	//-- Deep Copy of Replacements testing --
 	@Test
 	public void testConstructorDeepCopy() {
 		ArrayList<String> replacement = new ArrayList<String>();
@@ -26,7 +26,7 @@ class CourseConfigTest {
 	}
 	
 	
-	//isReplacement tests 
+	//-- isReplacement tests --
 	
 	@Test
 	void testIsReplacementWildCardReplacement() {
@@ -49,4 +49,5 @@ class CourseConfigTest {
 		//should return true, as ECE4803 is part of the replacements for "CS3873"
 		assertTrue(cfg.isReplacement("ECE4803"));
 	}
+	
 }
