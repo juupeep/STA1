@@ -2,22 +2,19 @@ package team07.sta.model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 public class DistributionSchema {
-	private HashMap<String, ArrayList<String>> schema;
-	//List of the order
-	private ArrayList<String> orderedList;
+	private LinkedHashMap<String, ArrayList<String>> schema;
+	
 	//Constructor utilizing the default method to make the default schema.
 	public DistributionSchema() {
 		schema = makeDefHash();
-		orderedList = new ArrayList<String>(Arrays.asList("Exceeds", "Meets", 
-				"Marginal", "Fails"));
 	}
 	
 	//Method for making the default schema. Users can then modify off of this setup.
-	public HashMap<String, ArrayList<String>> makeDefHash() {
-		HashMap<String, ArrayList<String>> temp = new HashMap<>();
+	public LinkedHashMap<String, ArrayList<String>> makeDefHash() {
+		LinkedHashMap<String, ArrayList<String>> temp = new LinkedHashMap<>();
 		temp.put("Exceeds", new ArrayList<String>(Arrays.asList("A+",
 				"A", "A-")));
 		temp.put("Meets", new ArrayList<String>(Arrays.asList("B+",
@@ -40,6 +37,11 @@ public class DistributionSchema {
 		}
 	}
 	
+	//Getter method.
+	public LinkedHashMap<String, ArrayList<String>> getSchema(){
+		return schema;
+	}
+	
 	//Method for adding new levels to the schema. Returns true or false to signify if the 
 	//level has been added or not. 
 	public boolean addLevel(String levelName) {
@@ -60,7 +62,7 @@ public class DistributionSchema {
 		//Boolean for whether the grade was added to the level or not. If it already exists this will return false 
 		//as the grade already exists in its respective level.
 		boolean added = false;
-		
+	
 		//Making sure the level given exists.
 		if(schema.containsKey(levelName)) {
 			for(String level : schema.keySet()) {
@@ -87,10 +89,24 @@ public class DistributionSchema {
 		return added;
 	}
 	
+	//Method for removing a level from the schema.
 	public boolean removeLevel(String levelName) {
 		boolean removed = false;
 		if(schema.containsKey(levelName)) {
-			
+			schema.remove(levelName);
+			removed = true;
+		}
+		return removed;
+	}
+	
+	//Method for removing a grade from a specific level. 
+	public boolean removeGrade(String levelName, String grade) {
+		boolean removed = false;
+		if(schema.containsKey(levelName)) {
+			if(schema.get(levelName).contains(grade)) {
+				schema.get(levelName).remove(grade);
+				removed = true;
+			}
 		}
 		return removed;
 	}
