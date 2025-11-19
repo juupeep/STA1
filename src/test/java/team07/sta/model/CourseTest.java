@@ -68,7 +68,7 @@ class CourseTest {
     //Test to confirm that an empty flag is stored correctly
     @Test
     public void testEmptyTransferFlags() {
-    	//creates a course object with an empty string for transfer flags
+    	//creates a course object with an empty string for transfer flags.
         Course course = new Course("2020W", "SJ", "MATH1013", "Calculus", "B+", 4, "");
         assertEquals("", course.getTransferFlags());
     }
