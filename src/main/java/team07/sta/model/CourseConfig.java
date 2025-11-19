@@ -36,6 +36,10 @@ public class CourseConfig {
 				this.replacements.add(replacementCourse);
 			}
 		}
+		
+		else {
+			this.replacements = new ArrayList<String>(); 
+		}
 	}
 	
 	public String getCourseNum() {
