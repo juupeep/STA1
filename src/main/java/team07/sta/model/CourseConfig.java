@@ -3,6 +3,7 @@ package team07.sta.model;
 //Contributing Authors: Alfarzana Siddique (n7kqy)
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 /* One row from the configuration sheet is stored
  * 
@@ -91,7 +92,29 @@ public class CourseConfig {
 	
 	@Override
 	public String toString() {
-		return "CourseConfig{ Course Name: " + courseNum + ", Area= " + area + ", Replacements = " + replacements + "}";
+		return "CourseConfig { Course Name: " + courseNum + ", Area= " + area + ", Replacements = " + replacements + "}";
 	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(area, courseNum, replacements);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		CourseConfig other = (CourseConfig) obj;
+		return Objects.equals(area, other.area) && Objects.equals(courseNum, other.courseNum)
+				&& Objects.equals(replacements, other.replacements);
+	}
+	
+	
+	
+	
 }
 	
