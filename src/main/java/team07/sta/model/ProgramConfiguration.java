@@ -30,37 +30,49 @@ public class ProgramConfiguration {
 		return schema; 
 	}
 	
-	public void setSchema(DistributionSchema newSchema) {
-		this.schema = newSchema; 
-	}
+	//public void setSchema(DistributionSchema newSchema) {
+	//	this.schema = newSchema; 
+	//}
 	
 	public CourseConfig getConfigForCourse(String courseNum) {
-		
-		CourseConfig wildCardConfig =null; 
 		
 		for (int i = 0; i<courseConfigs.size(); i++) {
 			
 			CourseConfig cfg = courseConfigs.get(i);
 			String pattern = cfg.getCourseNum();
-		
+			
 			if(!pattern.endsWith("*") && pattern.equals(courseNum)) {
 				return cfg;
 			}
-			
-			if (cfg.isReplacement(courseNum)) {
+	
+		}
+		
+		for (int i = 0; i<courseConfigs.size(); i++) {
+			CourseConfig cfg = courseConfigs.get(i);
+			if(cfg.isReplacement(courseNum)) {
 				return cfg;
-			}
-			
-			if (pattern.endsWith("*")) {
-				String prefix = pattern.substring(0, pattern.length()-1);
-				
-				if(courseNum.startsWith(prefix)) {
-					wildCardConfig = cfg;
-				}
 			}
 		}
 		
-		return wildCardConfig;
+		return null;
+		
+	}
+	
+	public ArrayList<CourseConfig> getConfigsForArea(String area){
+		
+		ArrayList<CourseConfig> selectedConfigs = new ArrayList<CourseConfig>();
+		CourseConfig cfg; 
+		
+		for(int i= 0;  i<courseConfigs.size();i++) {
+			cfg =courseConfigs.get(i);
+			
+			if (cfg.getArea().equals(area)) {
+				selectedConfigs.add(cfg);
+			}
+		}
+		
+		return selectedConfigs;
+		
 	}
 	
 	@Override
