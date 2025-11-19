@@ -1,6 +1,9 @@
 package team07.sta.model;
 
-
+/*
+ * Testing methods from DistributionSchema.
+ * Contributing Author: Fariha Mahmood 3786179 [FA].
+ */
 
 import static org.junit.jupiter.api.Assertions.*;
 
