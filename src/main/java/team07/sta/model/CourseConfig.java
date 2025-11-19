@@ -30,6 +30,7 @@ public class CourseConfig {
 		
 		this.courseNum = courseNum; 
 		this.area = area; 
+		this.replacements = new ArrayList<String>();
 		
 		if (replacements!=null) {
 			for (String replacementCourse : replacements) {
