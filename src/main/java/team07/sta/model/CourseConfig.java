@@ -20,6 +20,8 @@ public class CourseConfig {
 	public CourseConfig (String courseNum, String area, ArrayList<String> replacements) {
 		this.courseNum = courseNum;
 		this.area = area; 
+		
+		//Deep Copy instead of using passed in ArrayList pointer
 		this.replacements = new ArrayList<String>(replacements); 
 	}
 	
@@ -34,6 +36,39 @@ public class CourseConfig {
 	public ArrayList<String> getReplacements(){
 		return new ArrayList<String>(replacements); 
 	}
-
+	
+	/* Example: 
+	 * Going off of "Default Configuration" file provided in Project Resources we have:
+	 * CourseNum: PHYS*  	Area: SCI 		Replacements = [ASTR*, ASPC*...]
+	 * 
+	 * Suppose otherCourseNum = "ASTR1101", is this course allowed as a replacement for this config rule?
+	 * We need it to return true because it'd match the PHYS* config rule 
+	 */
+	
+	
+	public boolean isReplacement(String otherCourseNum) {
+		
+		boolean result = false;
+		
+		for (int i = 0; i < replacements.size(); i++) {
+			String replacementName = replacements.get(i);
+			
+			if (replacementName.endsWith("*")){
+				String prefix = replacementName.substring(0, replacementName.length()-1);
+				
+				if (otherCourseNum.startsWith(prefix)) {
+					result = true; 
+				}
+			}
+			
+			else if (otherCourseNum.equals(replacementName)) {
+				result = true; 
+			}
+			
+		}
+		
+		return result; 
+	}
+	
 }
 	
