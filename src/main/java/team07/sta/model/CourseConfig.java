@@ -25,6 +25,19 @@ public class CourseConfig {
 		this.replacements = new ArrayList<String>(replacements); 
 	}
 	
+	//Overloaded Constructor
+	public CourseConfig(String courseNum, String area, String...replacements) {
+		
+		this.courseNum = courseNum; 
+		this.area = area; 
+		
+		if (replacements!=null) {
+			for (String replacementCourse : replacements) {
+				this.replacements.add(replacementCourse);
+			}
+		}
+	}
+	
 	public String getCourseNum() {
 		return courseNum; 
 	}
@@ -43,6 +56,7 @@ public class CourseConfig {
 	 * 
 	 * Suppose otherCourseNum = "ASTR1101", is this course allowed as a replacement for this config rule?
 	 * We need it to return true because it'd match the PHYS* config rule 
+	 * This also works when trying to match AREAs
 	 */
 	
 	
