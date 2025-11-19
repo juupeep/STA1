@@ -89,5 +89,9 @@ public class CourseConfig {
 		return result; 
 	}
 	
+	@Override
+	public String toString() {
+		return "CourseConfig{ Course Name: " + courseNum + ", Area= " + area + ", Replacements = " + replacements + "}";
+	}
 }
 	
