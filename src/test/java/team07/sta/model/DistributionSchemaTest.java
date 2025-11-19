@@ -174,6 +174,7 @@ class DistributionSchemaTest {
 		assertFalse(result);
 	}
 	
+	//Tests the printSchema method to see if it matches the format.
 	@Test
 	void testPrintSchema() {
 		ByteArrayOutputStream outContent = new ByteArrayOutputStream();
