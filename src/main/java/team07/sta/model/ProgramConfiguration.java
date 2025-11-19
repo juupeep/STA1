@@ -63,7 +63,17 @@ public class ProgramConfiguration {
 		return wildCardConfig;
 	}
 	
-	public void printProgramConfiguration() {
+	@Override
+	public String toString() {
 		
+		String result = "";
+		
+		for (CourseConfig cfg: courseConfigs) {
+			result = result + cfg + "\n";
+		}
+		
+		result = result + schema;
+		
+		return result; 
 	}
 }
