@@ -2,7 +2,7 @@ package team07.sta.model;
 
 /*
  * Structure for a distribution schema where users can modify the bins and bounds of the schema.
- * Contribution Author: Fariha Mahmood 3786179 [FA].
+ * Contributing Author: Fariha Mahmood 3786179 [FA].
  */
 
 import java.util.ArrayList;
