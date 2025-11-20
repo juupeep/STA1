@@ -5,20 +5,20 @@ import java.util.ArrayList;
 
 public class Transcript {
 
-    private double idTag;
+    private int idTag;
     private final ArrayList<Course> courseList;
 
     // Creates a transcript with the given idTag and initial list of courses.
-    public Transcript(double idTag, ArrayList<Course> courseItems) {
+    public Transcript(int idTag, ArrayList<Course> courseItems) {
         this.idTag = idTag;
         this.courseList = new ArrayList<Course>();
     }
 
-    public double getIdTag() {
+    public int getIdTag() {
         return idTag;
     }
 
-    public void setIdTag(double idTag) {
+    public void setIdTag(int idTag) {
         this.idTag = idTag;
     }
 
@@ -121,7 +121,7 @@ public class Transcript {
 
     @Override
     public String toString() {
-        return String.format("Transcript{idTag=%.0f, courses=%d, startYear=%d, campus='%s', transfers=%d, coops=%d}", idTag, courseList.size(),
+        return String.format("Transcript{idTag=%d, courses=%d, startYear=%d, campus='%s', transfers=%d, coops=%d}", idTag, courseList.size(),
                 getStartYear(), getCampus(), getTransfers(), getCountCoops());
     }
 }
