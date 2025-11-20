@@ -21,13 +21,13 @@ public class DistributionSchema {
 	public LinkedHashMap<String, ArrayList<String>> makeDefHash() {
 		LinkedHashMap<String, ArrayList<String>> temp = 
 			new LinkedHashMap<String, ArrayList<String>>();
-		temp.put("Exceeds", new ArrayList<String>(Arrays.asList("A+",
+		temp.put("EXCEEDS", new ArrayList<String>(Arrays.asList("A+",
 			"A", "A-")));
-		temp.put("Meets", new ArrayList<String>(Arrays.asList("B+",
+		temp.put("MEETS", new ArrayList<String>(Arrays.asList("B+",
 			"B", "B-")));
-		temp.put("Marginal", new ArrayList<String>(Arrays.asList("C+",
+		temp.put("MARGINAL", new ArrayList<String>(Arrays.asList("C+",
 			"C")));
-		temp.put("Fails", new ArrayList<String>(Arrays.asList("D",
+		temp.put("FAILS", new ArrayList<String>(Arrays.asList("D",
 			"F")));
 		return temp;
 	}
@@ -51,6 +51,7 @@ public class DistributionSchema {
 	//Method for adding new levels to the schema. Returns true or false to signify if the 
 	//level has been added or not. 
 	public boolean addLevel(String levelName) {
+		levelName = (levelName).toUpperCase();
 		boolean added = false;
 		//Makes sure that the level does not already exist in the schema.
 		if(!schema.containsKey(levelName)) {
@@ -62,7 +63,7 @@ public class DistributionSchema {
 	
 	//Method for adding grades to a level. Returns true or false to signify success in adding that grade.
 	public boolean addGrade(String levelName, String grade) {
-		
+		levelName = (levelName).toUpperCase();
 		//Boolean for whether the grade is already in the respective level. If it is, this will be set to true.
 		boolean exists = false;
 		//Boolean for whether the grade was added to the level or not. If it already exists this will return false 
@@ -97,6 +98,7 @@ public class DistributionSchema {
 	
 	//Method for removing a level from the schema.
 	public boolean removeLevel(String levelName) {
+		levelName = (levelName).toUpperCase();
 		boolean removed = false;
 		if(schema.containsKey(levelName)) {
 			schema.remove(levelName);
@@ -107,6 +109,7 @@ public class DistributionSchema {
 	
 	//Method for removing a grade from a specific level. 
 	public boolean removeGrade(String levelName, String grade) {
+		levelName = (levelName).toUpperCase();
 		boolean removed = false;
 		if(schema.containsKey(levelName)) {
 			if(schema.get(levelName).contains(grade)) {
