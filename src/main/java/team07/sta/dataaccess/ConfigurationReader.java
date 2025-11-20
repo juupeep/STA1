@@ -1,6 +1,6 @@
 package team07.sta.dataaccess;
 
-//Contributing Authors: Fariha Mahmood (jupeep) 3786179 [fm]
+//Contributing Authors: Alfarzana Siddique (n7kqy), Fariha Mahmood (jupeep) 3786179 [fm]
 
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -19,6 +19,7 @@ import java.util.ArrayList;
 
 public class ConfigurationReader {
 	
+	//[als] This method handles file I/O handling & creation of ProgramConfiguration object with the use of helper methods. 
 	public ProgramConfiguration readConfiguration(String filePath) throws IOException{
 		
 		//--Object Set Up-- 
@@ -39,13 +40,15 @@ public class ConfigurationReader {
 		}
 		
 		while(rowIterator.hasNext()) {
-			Row row = rowIterator.next();
+			row = rowIterator.next();
 			
-			//[WIP] infer courseNum, area, replacements: gonna keep as skeleton for now 
+			CourseConfig cfg = parseRow(row);
 			
+			pc.addCourseConfig(cfg);
 		}
 		
-	
+		return pc;
+
 	}
 	
 	//[fm] Method that returns the string stored in the cell. If the cell is empty, 
@@ -90,7 +93,5 @@ public class ConfigurationReader {
 		
 		return null;
 	}
-			
-	
 	
 }
