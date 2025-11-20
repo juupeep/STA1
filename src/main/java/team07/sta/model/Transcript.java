@@ -13,7 +13,7 @@ public class Transcript {
     public Transcript( ArrayList<Course> courseItems) {
         this.ID_TAG = val;
         val++;
-        this.COURSE_LIST = new ArrayList<Course>();
+        this.COURSE_LIST = courseItems;
     }
 
     public int getIdTag() {
