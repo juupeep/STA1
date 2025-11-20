@@ -19,16 +19,15 @@ public class DistributionSchema {
 	
 	//Method for making the default schema. Users can then modify off of this setup.
 	public LinkedHashMap<String, ArrayList<String>> makeDefHash() {
-		LinkedHashMap<String, ArrayList<String>> temp = 
-			new LinkedHashMap<String, ArrayList<String>>();
+		LinkedHashMap<String, ArrayList<String>> temp = new LinkedHashMap<>();
 		temp.put("Exceeds", new ArrayList<String>(Arrays.asList("A+",
-			"A", "A-")));
+				"A", "A-")));
 		temp.put("Meets", new ArrayList<String>(Arrays.asList("B+",
-			"B", "B-")));
+				"B", "B-")));
 		temp.put("Marginal", new ArrayList<String>(Arrays.asList("C+",
-			"C")));
+				"C")));
 		temp.put("Fails", new ArrayList<String>(Arrays.asList("D",
-			"F")));
+				"F")));
 		return temp;
 	}
 	
