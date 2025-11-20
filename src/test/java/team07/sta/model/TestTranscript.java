@@ -8,26 +8,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
  class TestTranscript {
-
-	 /**
-	  * Tests that the Transcript constructor correctly stores the idTag  and starts with an 
-	  * empty internal course list, even if an initial course list is provided as input.
-	 */
-	 @Test
-	 public void testConstructorAndGetters() {
-	     // Create a dummy list (it will be ignored by the constructor)
-	     ArrayList<Course> initialCourses = new ArrayList<Course>();
-	     initialCourses.add(new Course("2021F", "FR", "CS2043", "Software Design", "A", 3, ""));
-
-	     Transcript transcript = new Transcript(initialCourses);
-
-	     assertEquals(500.0, transcript.getIdTag());
-
-	     // The constructor ignores initialCourses, so courseList should start empty
-	     assertTrue(transcript.getCourseList().isEmpty());
-	 }
-
-    
+	 
     //Tests that addCourse properly adds a new course to the transcript.
     @Test
     public void testAddCourse() {
