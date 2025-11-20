@@ -1,5 +1,7 @@
 package team07.sta.dataaccess;
 
+//Contributing Authors: Areebah Ahmed 
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
@@ -12,7 +14,7 @@ import team07.sta.model.Course;
 
 public class TranscriptReaderTest {
 
-    //Testing if we can read a folder of CSV files?
+    //Testing if we can read a folder of CSV files
     @Test
     public void testCanReadCsvFiles() {
         File folder = new File("src/test/java/team07/sta/dataaccess/ExampleTranscripts");
@@ -23,7 +25,7 @@ public class TranscriptReaderTest {
         assertTrue(transcripts.size() > 0);
     }
 
-    //Testing if CSV rows converted into Course objects?
+    //Testing if CSV rows converted into Course objects
     @Test
     public void testRowsConvertToCourseObjects() {
         File folder = new File("src/test/java/team07/sta/dataaccess/ExampleTranscripts");
@@ -39,7 +41,7 @@ public class TranscriptReaderTest {
         assertTrue(c.getCreditHours() > 0);
     }
 
-    //Testing if ReadTranscript produces Transcript objects?
+    //Testing if ReadTranscript produces Transcript objects
         @Test
     public void testBuildsTranscriptObjects() {
         File folder = new File("src/test/java/team07/sta/dataaccess/ExampleTranscripts");

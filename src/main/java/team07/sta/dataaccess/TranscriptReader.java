@@ -17,6 +17,7 @@ public class TranscriptReader {
 		//ArrayList to store all the transcripts
 		ArrayList<Transcript> transcripts = new ArrayList<>();
 		
+		
 		//Take only .csv files from the folder
 		File[] files = folder.listFiles((dir ,name) -> 
 			name.toLowerCase().endsWith(".csv")
@@ -39,18 +40,26 @@ public class TranscriptReader {
 		        	// split the lines using commas
 		        	String[] token = current.split(",");
 		        	
-		        	//if a line has less than 7 columns skip it
-		        	if(token.length < 7) {
-		        		continue;
-		        	}
+		        	//if a line has less than 6 columns skip it
+		        	if (token.length < 6) {
+                        System.out.println("Skipping invalid line (less than 6 columns): " + current);
+                        continue;
+                    }
 		        	String term = token[0].trim();
 		        	String campus =token[1].trim();
 		        	String CourseNum = token[2].trim();
 		        	String title = token[3].trim();
 		        	String letterGrade = token[4].trim();
 		        	// parsing credit hours from String to integer
-		        	int creditHours = Integer.parseInt(token[5].trim());
+		        	int creditHours;
+		        	try {
+	                        creditHours = Integer.parseInt(token[5].trim());
+	                    } catch (NumberFormatException e) {
+	                        System.out.println("Skipping line with invalid credit hours: " + current);
+	                        continue;
+	                    }
 		        	String transferFlags;
+		        	
 		        	// if the token has 7 columns take the flag value and if not the set to empty String
 					if (token.length == 7) {
 						transferFlags = token[6].trim();
@@ -71,10 +80,11 @@ public class TranscriptReader {
 				System.out.println("Could'nt find the file");
 			}
 			
-			// Creating transcript objects 
-		    Transcript script = new Transcript(courses);
-		    //Adding transcript objects to ArrayList
-		    transcripts.add(script);
+			// Creating transcript objects
+			Transcript transcript = new Transcript(courses);
+            // adding them to Transcript ArrayList
+			transcripts.add(transcript);
+			 
 		  }
 		    return transcripts;
 	}
