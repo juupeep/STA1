@@ -1,0 +1,83 @@
+package team07.sta.dataaccess;
+
+//Contributing Author : Areebah(ara) 
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+import team07.sta.model.Transcript;
+import team07.sta.model.Course;
+
+public class TranscriptReader {
+	
+	public ArrayList<Transcript> readTranscript(File folder){
+		
+		//ArrayList to store all the transcripts
+		ArrayList<Transcript> transcripts = new ArrayList<>();
+		
+		//Take only .csv files from the folder
+		File[] files = folder.listFiles((dir ,name) -> 
+			name.toLowerCase().endsWith(".csv")
+		);
+		
+		  for(File file: files ) { 
+			  
+			//Arraylist to store all the course objects	
+			ArrayList<Course> courses = new ArrayList<>();  
+		
+			try(Scanner scan = new Scanner(file)) {
+		        while(scan.hasNextLine()) {
+		        	// reads the current line and removes spaces
+		        	String current = scan.nextLine().trim();
+		        	
+		        	if(current.isEmpty()) {
+		        		continue;
+		        	}
+		        	
+		        	// split the lines using commas
+		        	String[] token = current.split(",");
+		        	
+		        	//if a line has less than 7 columns skip it
+		        	if(token.length < 7) {
+		        		continue;
+		        	}
+		        	String term = token[0].trim();
+		        	String campus =token[1].trim();
+		        	String CourseNum = token[2].trim();
+		        	String title = token[3].trim();
+		        	String letterGrade = token[4].trim();
+		        	// parsing credit hours from String to integer
+		        	int creditHours = Integer.parseInt(token[5].trim());
+		        	String transferFlags;
+		        	// if the token has 7 columns take the flag value and if not the set to empty String
+					if (token.length == 7) {
+						transferFlags = token[6].trim();
+					}
+					else {
+						transferFlags = "";
+					}
+					// create a new course object from the data we tokenized 
+		        	Course course = new Course (term, campus, CourseNum, title, letterGrade, creditHours, transferFlags);
+		        	
+		        	// add the course objects to the ArrayList 
+		        	courses.add(course);
+		        	
+		        }
+			}
+		
+			catch(FileNotFoundException e) {
+				System.out.println("Could'nt find the file");
+			}
+			
+			// Creating transcript objects 
+		    Transcript script = new Transcript(courses);
+		    //Adding transcript objects to ArrayList
+		    transcripts.add(script);
+		  }
+		    return transcripts;
+	}
+  
+
+}
