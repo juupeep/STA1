@@ -34,9 +34,9 @@ public class ConfigurationReader {
 			filePath = DEFAULT_FILE_PATH;
 		}
 		
-		try {
-			FileInputStream fin = new FileInputStream(filePath);
-			Workbook workbook = new XSSFWorkbook(fin);
+		try (FileInputStream fin = new FileInputStream(filePath);
+			
+			Workbook workbook = new XSSFWorkbook(fin)) {
 			
 			Sheet sheet = workbook.getSheet("Configuration");
 			
@@ -55,13 +55,18 @@ public class ConfigurationReader {
 					pc.addCourseConfig(cfg);
 				}
 			}
-		
-		}//close try 
+
+			
+			}//close try 
+
 		
 		catch(IOException e) {
 			e.getMessage();
+			e.printStackTrace();
 		}
+		
 		return pc;
+		
 	}
 	
 	//[fm] Method that returns the string stored in the cell. If the cell is empty, 
