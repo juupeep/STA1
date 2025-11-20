@@ -6,20 +6,18 @@ import java.util.ArrayList;
 public class Transcript {
 
     private int idTag;
+    private static int VAL = 001; 
     private final ArrayList<Course> courseList;
 
     // Creates a transcript with the given idTag and initial list of courses.
-    public Transcript(int idTag, ArrayList<Course> courseItems) {
-        this.idTag = idTag;
+    public Transcript( ArrayList<Course> courseItems) {
+        this.idTag = VAL;
+        VAL++;
         this.courseList = new ArrayList<Course>();
     }
 
     public int getIdTag() {
         return idTag;
-    }
-
-    public void setIdTag(int idTag) {
-        this.idTag = idTag;
     }
 
 	//Returns an unmodifiable view of the courses on this transcript.

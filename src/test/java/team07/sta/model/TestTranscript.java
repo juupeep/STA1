@@ -19,7 +19,7 @@ import java.util.ArrayList;
 	     ArrayList<Course> initialCourses = new ArrayList<Course>();
 	     initialCourses.add(new Course("2021F", "FR", "CS2043", "Software Design", "A", 3, ""));
 
-	     Transcript transcript = new Transcript(500, initialCourses);
+	     Transcript transcript = new Transcript(initialCourses);
 
 	     assertEquals(500.0, transcript.getIdTag());
 
@@ -27,22 +27,11 @@ import java.util.ArrayList;
 	     assertTrue(transcript.getCourseList().isEmpty());
 	 }
 
-	
-	//Tests that setIdTag changes the idTag value correctly
-    @Test
-    public void testSetIdTag() {
-        Transcript transcript = new Transcript(2000, new ArrayList<Course>());
-        
-        transcript.setIdTag(3000);
-
-        assertEquals(3000.0, transcript.getIdTag());
-    }
-
     
     //Tests that addCourse properly adds a new course to the transcript.
     @Test
     public void testAddCourse() {
-        Transcript transcript = new Transcript(1, new ArrayList<Course>());
+        Transcript transcript = new Transcript(new ArrayList<Course>());
 
         Course c = new Course("2021F", "FR", "CS2043", "Software Design", "A", 3, "");
 
@@ -55,7 +44,7 @@ import java.util.ArrayList;
     //Tests that getStartYear returns the earliest year from the list of course terms.
     @Test
     public void testGetStartYear() {
-        Transcript transcript = new Transcript(10, new ArrayList<Course>());
+        Transcript transcript = new Transcript( new ArrayList<Course>());
 
         transcript.addCourse(new Course("2023W", "FR", "CS1000", "A", "A", 3, ""));
         transcript.addCourse(new Course("2021F", "FR", "CS2000", "B", "B", 3, ""));
@@ -68,7 +57,7 @@ import java.util.ArrayList;
      //Tests that getTransfers counts how many courses have a non-empty transfer flag.
     @Test
     public void testGetTransfers() {
-        Transcript transcript = new Transcript(20, new ArrayList<Course>());
+        Transcript transcript = new Transcript(new ArrayList<Course>());
 
         transcript.addCourse(new Course("2021F", "FR", "CS1000", "A", "A", 3, ""));
         transcript.addCourse(new Course("2021F", "FR", "CS2000", "B", "B", 3, "T"));
@@ -81,7 +70,7 @@ import java.util.ArrayList;
      //Tests that getCampus returns the uppercase value of the first valid campus found.
     @Test
     public void testGetCampus() {
-        Transcript transcript = new Transcript(30, new ArrayList<Course>());
+        Transcript transcript = new Transcript( new ArrayList<Course>());
 
         transcript.addCourse(new Course("2021F", "fr", "CS2043", "Title", "A", 3, ""));
 
@@ -92,7 +81,7 @@ import java.util.ArrayList;
     //Tests that getCountCoops correctly identifies courses where the title contains "CO-OP WORK TERM".
     @Test
     public void testGetCountCoops() {
-        Transcript transcript = new Transcript(40, new ArrayList<Course>());
+        Transcript transcript = new Transcript( new ArrayList<Course>());
 
         transcript.addCourse(new Course("2021F", "FR", "CS4000", "CO-OP WORK TERM I", "P", 0, ""));
         transcript.addCourse(new Course("2021F", "FR", "CS3000", "Regular Course", "A", 3, ""));
@@ -104,7 +93,7 @@ import java.util.ArrayList;
     //Simple test to ensure that toString() is correctly 
     @Test
     public void testToString() {
-        Transcript transcript = new Transcript(100, new ArrayList<Course>());
+        Transcript transcript = new Transcript( new ArrayList<Course>());
 
         transcript.addCourse(
             new Course("2021F", "FR", "CS2043", "Software Design", "A", 3, "")
