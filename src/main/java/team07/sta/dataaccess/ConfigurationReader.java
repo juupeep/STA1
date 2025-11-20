@@ -20,33 +20,44 @@ import java.util.ArrayList;
 public class ConfigurationReader {
 	
 	//[als] This method handles file I/O handling & creation of ProgramConfiguration object with the use of helper methods. 
-	public ProgramConfiguration readConfiguration(String filePath) throws IOException{
+	public ProgramConfiguration readConfiguration(String filePath){
 		
 		//--Object Set Up-- 
 		DistributionSchema schema = new DistributionSchema(); 
 		ProgramConfiguration pc = new ProgramConfiguration(schema);
 			
 		//-- File Set Up -- 
-		FileInputStream fin = new FileInputStream(filePath);
-		Workbook workbook = new XSSFWorkbook(fin);
-			
-		Sheet sheet = workbook.getSheet("Configuration");
-			
-		Iterator<Row> rowIterator = sheet.iterator();
-		Row row; 
 		
-		if (rowIterator.hasNext()) {
-			row = rowIterator.next();
+		try {
+			FileInputStream fin = new FileInputStream(filePath);
+			Workbook workbook = new XSSFWorkbook(fin);
+			
+			Sheet sheet = workbook.getSheet("Configuration");
+			
+			Iterator<Row> rowIterator = sheet.iterator();
+			Row row; 
+		
+			if (rowIterator.hasNext()) {
+				row = rowIterator.next();
+			}
+		
+			while(rowIterator.hasNext()) {
+				row = rowIterator.next();
+			
+				CourseConfig cfg = parseRow(row);
+				if (cfg != null) {
+					pc.addCourseConfig(cfg);
+				}
+				
+			}
+			
+			
+		
+		}//close try 
+		
+		catch(IOException e) {
+			e.getMessage();
 		}
-		
-		while(rowIterator.hasNext()) {
-			row = rowIterator.next();
-			
-			CourseConfig cfg = parseRow(row);
-			
-			pc.addCourseConfig(cfg);
-		}
-		
 		return pc;
 
 	}
