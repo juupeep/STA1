@@ -1,6 +1,6 @@
 package team07.sta.dataaccess;
 
-//Contributing Author : Areebah(ara) 
+//Contributing Author : Areebah Ahmed (ara) 
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -77,7 +77,7 @@ public class TranscriptReader {
 			}
 		
 			catch(FileNotFoundException e) {
-				System.out.println("Could'nt find the file");
+				System.out.println("Couldn't find the file");
 			}
 			
 			// Creating transcript objects
