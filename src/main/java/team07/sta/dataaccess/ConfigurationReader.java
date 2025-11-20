@@ -21,7 +21,6 @@ public class ConfigurationReader {
 	
 	private static final String DEFAULT_FILE_PATH = "src/main/java/team07/sta/dataaccess/Default Configuration.xlsx";
 
-	
 	//[als] This method handles file I/O handling & creation of ProgramConfiguration object with the use of helper methods. 
 	public ProgramConfiguration readConfiguration(String filePath){
 		
@@ -55,17 +54,19 @@ public class ConfigurationReader {
 				if (cfg != null) {
 					pc.addCourseConfig(cfg);
 				}
-				
 			}
+
 			
 			}//close try 
+
 		
 		catch(IOException e) {
 			e.getMessage();
 			e.printStackTrace();
 		}
+		
 		return pc;
-
+		
 	}
 	
 	//[fm] Method that returns the string stored in the cell. If the cell is empty, 
@@ -107,7 +108,6 @@ public class ConfigurationReader {
 		if(!courseNum.equals("") && !area.equals("")) {
 			return new CourseConfig(courseNum, area, replac);
 		}
-		
 		return null;
 	}
 	
