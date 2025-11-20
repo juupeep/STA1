@@ -1,5 +1,10 @@
 package team07.sta.model;
 
+/*
+ * JUnit All Testing for all the classes in the domain model. 
+ * Contributing Author: Fariha Mahmood 3786179 (juupeep).
+ */
+
 import org.junit.platform.suite.api.Suite;
 import org.junit.platform.suite.api.SelectClasses;
 
@@ -9,6 +14,3 @@ import org.junit.platform.suite.api.SelectClasses;
 public class AllTests {
 
 }
-
-
-
