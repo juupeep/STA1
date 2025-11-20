@@ -15,7 +15,7 @@ public class TranscriptReader {
 	public ArrayList<Transcript> readTranscript(File folder){
 		
 		//ArrayList to store all the transcripts
-		ArrayList<Transcript> transcripts = new ArrayList<>();
+		ArrayList<Transcript> transcripts = new ArrayList<Transcript>();
 		
 		
 		//Take only .csv files from the folder
@@ -26,7 +26,7 @@ public class TranscriptReader {
 		  for(File file: files ) { 
 			  
 			//Arraylist to store all the course objects	
-			ArrayList<Course> courses = new ArrayList<>();  
+			ArrayList<Course> courses = new ArrayList<Course>();  
 		
 			try(Scanner scan = new Scanner(file)) {
 		        while(scan.hasNextLine()) {
