@@ -5,30 +5,30 @@ import java.util.ArrayList;
 
 public class Transcript {
 
-    private int idTag;
-    private static int VAL = 001; 
-    private final ArrayList<Course> courseList;
+    private final int ID_TAG;
+    private static int val = 001; 
+    private final ArrayList<Course> COURSE_LIST;
 
     // Creates a transcript with the given idTag and initial list of courses.
     public Transcript( ArrayList<Course> courseItems) {
-        this.idTag = VAL;
-        VAL++;
-        this.courseList = new ArrayList<Course>();
+        this.ID_TAG = val;
+        val++;
+        this.COURSE_LIST = new ArrayList<Course>();
     }
 
     public int getIdTag() {
-        return idTag;
+        return ID_TAG;
     }
 
 	//Returns an unmodifiable view of the courses on this transcript.
     public ArrayList<Course> getCourseList() {
-        return new ArrayList<Course>(courseList);
+        return new ArrayList<Course>(COURSE_LIST);
     }
 
 	//Adds a course to this transcript if the course is not null.
     public void addCourse(Course course) {
         if (course != null) {
-            courseList.add(course);
+            COURSE_LIST.add(course);
         }
     }
 
@@ -39,7 +39,7 @@ public class Transcript {
     public int getStartYear() {
         int earliestYear = Integer.MAX_VALUE;
 
-        for (Course course : courseList) {
+        for (Course course : COURSE_LIST) {
             String term = course.getTerm();
             if (term == null || term.length() < 4) {
                 continue;
@@ -66,7 +66,7 @@ public class Transcript {
     public int getTransfers() {
     	int transferCount = 0;
 
-        for (Course course : courseList) {
+        for (Course course : COURSE_LIST) {
             String flags = course.getTransferFlags();
 
             if (flags == null) {
@@ -84,7 +84,7 @@ public class Transcript {
 
     //Determines the main campus for this transcript.
     public String getCampus() {
-        for (Course course : courseList) {
+        for (Course course : COURSE_LIST) {
             String campus = course.getCampus();
 
             // skip null or empty campus fields
@@ -101,7 +101,7 @@ public class Transcript {
      public int getCountCoops() {
         int coopCount = 0;
 
-        for (Course course : courseList) {
+        for (Course course : COURSE_LIST) {
             String title = course.getTitle();
             if (title == null) {
                 continue;
@@ -119,7 +119,7 @@ public class Transcript {
 
     @Override
     public String toString() {
-        return String.format("Transcript{idTag=%d, courses=%d, startYear=%d, campus='%s', transfers=%d, coops=%d}", idTag, courseList.size(),
+        return String.format("Transcript{idTag=%d, courses=%d, startYear=%d, campus='%s', transfers=%d, coops=%d}", ID_TAG, COURSE_LIST.size(),
                 getStartYear(), getCampus(), getTransfers(), getCountCoops());
     }
 }
