@@ -19,6 +19,9 @@ import java.util.ArrayList;
 
 public class ConfigurationReader {
 	
+	private static final String DEFAULT_FILE_PATH = "src/main/java/team07/sta/dataaccess/Default Configuration.xlsx";
+
+	
 	//[als] This method handles file I/O handling & creation of ProgramConfiguration object with the use of helper methods. 
 	public ProgramConfiguration readConfiguration(String filePath){
 		
@@ -27,6 +30,10 @@ public class ConfigurationReader {
 		ProgramConfiguration pc = new ProgramConfiguration(schema);
 			
 		//-- File Set Up -- 
+		
+		if (filePath == null || filePath.isEmpty()) {
+			filePath = DEFAULT_FILE_PATH;
+		}
 		
 		try {
 			FileInputStream fin = new FileInputStream(filePath);
