@@ -35,9 +35,9 @@ public class ConfigurationReader {
 			filePath = DEFAULT_FILE_PATH;
 		}
 		
-		try {
-			FileInputStream fin = new FileInputStream(filePath);
-			Workbook workbook = new XSSFWorkbook(fin);
+		try (FileInputStream fin = new FileInputStream(filePath);
+			
+			Workbook workbook = new XSSFWorkbook(fin)) {
 			
 			Sheet sheet = workbook.getSheet("Configuration");
 			
@@ -58,12 +58,11 @@ public class ConfigurationReader {
 				
 			}
 			
-			
-		
-		}//close try 
+			}//close try 
 		
 		catch(IOException e) {
 			e.getMessage();
+			e.printStackTrace();
 		}
 		return pc;
 
