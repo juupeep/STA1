@@ -1,8 +1,7 @@
-package team07.sta.dataaccess.model;
+package team07.sta.model;
 
+//Contributing Author : Adeeba(ada)
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 public class Transcript {
 
@@ -10,9 +9,9 @@ public class Transcript {
     private final ArrayList<Course> courseList;
 
     // Creates a transcript with the given idTag and initial list of courses.
-    public Transcript(double idTag, List<Course> courseItems) {
+    public Transcript(double idTag, ArrayList<Course> courseItems) {
         this.idTag = idTag;
-        this.courseList = new ArrayList<Course>(courseItems);
+        this.courseList = new ArrayList<Course>();
     }
 
     public double getIdTag() {
@@ -24,8 +23,8 @@ public class Transcript {
     }
 
 	//Returns an unmodifiable view of the courses on this transcript.
-    public List<Course> getCourseList() {
-        return Collections.unmodifiableList(courseList);
+    public ArrayList<Course> getCourseList() {
+        return new ArrayList<Course>(courseList);
     }
 
 	//Adds a course to this transcript if the course is not null.
@@ -87,48 +86,17 @@ public class Transcript {
 
     //Determines the main campus for this transcript.
     public String getCampus() {
-        if (courseList.isEmpty()) {
-            return "";
-        }
-
-        int frCount = 0;
-        int sjCount = 0;
-        int otherCount = 0;
-
         for (Course course : courseList) {
             String campus = course.getCampus();
-            if (campus == null) {
-                continue;
-            }
 
-            campus = campus.trim();
-            if (campus.isEmpty()) {
-                continue;
-            }
-
-            String normalizedCampus = campus.toUpperCase();
-
-            if (normalizedCampus.equals("FR")) {
-                frCount++;
-            } 
-            else if (normalizedCampus.equals("SJ")) {
-                sjCount++;
-            } 
-            else {
-                otherCount++;
+            // skip null or empty campus fields
+            if (campus != null && !campus.isEmpty()) {
+                return campus.toUpperCase();
             }
         }
 
-        if (frCount >= sjCount && frCount >= otherCount) {
-            return "FR";
-        } 
-	
-	else if (sjCount >= frCount && sjCount >= otherCount) {
-            return "SJ";
-        } 
-	else {
-            return "OTHER";
-        }
+        // no valid campus found
+        return "";
     }
 
     //Counts how many courses on this transcript are co-op courses.
