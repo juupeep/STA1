@@ -13,14 +13,14 @@ import org.junit.jupiter.api.Test;
 import team07.sta.model.CourseConfig;
 import team07.sta.model.ProgramConfiguration;
 
-class ConfigurationReaderTest {
+class XLSXConfigurationReaderTest {
 	
 	private static final String CONFIG_PATH = "src/test/java/team07/sta/dataaccess/TestConfiguration.xlsx";
-	private ConfigurationReader reader; 
+	private XLSXConfigurationReader reader; 
 	
 	@BeforeEach
 	void test() {
-		reader = new ConfigurationReader();
+		reader = new XLSXConfigurationReader();
 		
 	}	
 	
