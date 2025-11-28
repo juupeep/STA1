@@ -17,7 +17,7 @@ import java.util.Iterator;
 import java.util.HashMap;
 import java.util.ArrayList;
 
-public class ConfigurationReader {
+public class XLSXConfigurationReader {
 	
 	private static final String DEFAULT_FILE_PATH = "src/main/java/team07/sta/dataaccess/Default Configuration.xlsx";
 
