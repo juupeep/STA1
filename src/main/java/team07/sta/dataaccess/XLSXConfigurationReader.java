@@ -10,14 +10,12 @@ import team07.sta.model.CourseConfig;
 import team07.sta.model.ProgramConfiguration;
 
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import java.util.Iterator;
-import java.util.HashMap;
 import java.util.ArrayList;
 
-public class XLSXConfigurationReader {
+public class XLSXConfigurationReader implements ConfigurationReader{
 	
 	private static final String DEFAULT_FILE_PATH = "src/main/java/team07/sta/dataaccess/Default Configuration.xlsx";
 
