@@ -45,9 +45,11 @@ public class DistributionService {
         // First: create a RAW distribution for every configured course
         for (CourseConfig cfg : configs) {
             String courseNum = cfg.getCourseNum();
-            RawDistribution raw = new RawDistribution(courseNum, programConfig);
-            raw.computeDistribution(transcripts);
-            all.add(raw);
+             if(!cfg.getCourseNum().endsWith("*")) {
+	            RawDistribution raw = new RawDistribution(courseNum, programConfig);
+	            raw.computeDistribution(transcripts);
+	            all.add(raw);
+             }
         }
 
         // Then: find all unique areas and create an AREA distribution for each one
