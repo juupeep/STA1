@@ -127,10 +127,8 @@ public class DistributionServiceTest {
         RawDistribution dist = service.generateRaw(CS101);
         assertEquals(2, service.getTotalCount(dist));
     }
-
-    // ------------------------------------------------------------
-    // buildHeaderRow()
-    // ------------------------------------------------------------
+    
+    // to test the buildHeaderRow() method
     @Test
     public void testBuildHeaderRow() {
         ArrayList<Object> header = service.buildHeaderRow();
@@ -159,9 +157,7 @@ public class DistributionServiceTest {
         assertNotNull(firstRow.get(0));   // KEY should not be null
     }
 
-    // ------------------------------------------------------------
     // to test the toSave() method 
-    // ------------------------------------------------------------
     @Test
     public void testToSave() {
         ArrayList<ArrayList<Object>> fullTable = service.toSave();
