@@ -19,7 +19,7 @@ public class TranscriptReaderTest {
     public void testCanReadCsvFiles() {
         File folder = new File("src/test/java/team07/sta/dataaccess/ExampleTranscripts");
 
-        TranscriptReader reader = new TranscriptReader();
+        TranscriptReader reader = new CSVTranscriptReader();
         ArrayList<Transcript> transcripts = reader.readTranscript(folder);
 
         assertTrue(transcripts.size() > 0);
@@ -30,7 +30,7 @@ public class TranscriptReaderTest {
     public void testRowsConvertToCourseObjects() {
         File folder = new File("src/test/java/team07/sta/dataaccess/ExampleTranscripts");
 
-        TranscriptReader reader = new TranscriptReader();
+        TranscriptReader reader = new CSVTranscriptReader();
         ArrayList<Transcript> transcripts = reader.readTranscript(folder);
 
         Transcript t = transcripts.get(0);
@@ -46,7 +46,7 @@ public class TranscriptReaderTest {
     public void testBuildsTranscriptObjects() {
         File folder = new File("src/test/java/team07/sta/dataaccess/ExampleTranscripts");
 
-        TranscriptReader reader = new TranscriptReader();
+        TranscriptReader reader = new CSVTranscriptReader();
         ArrayList<Transcript> transcripts = reader.readTranscript(folder);
 
         Transcript t = transcripts.get(0);
