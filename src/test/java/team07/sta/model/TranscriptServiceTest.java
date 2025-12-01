@@ -19,7 +19,7 @@ public class TranscriptServiceTest {
         analyzer = new TranscriptService();
 
         // -------- Transcript 1 --------
-        ArrayList<Course> c1 = new ArrayList<>();
+        ArrayList<Course> c1 = new ArrayList<Course>();
         c1.add(new Course("2019FA", "SJ", "CS1001", "Intro", "A", 3, ""));
         c1.add(new Course("2020WI", "SJ", "CS1001", "Intro", "B", 3, "")); 
         c1.add(new Course("2020WI", "SJ", "MATH1013", "Calc", "C", 3, "T")); 
@@ -27,18 +27,18 @@ public class TranscriptServiceTest {
         t1 = new Transcript(c1);
 
         // -------- Transcript 2 --------
-        ArrayList<Course> c2 = new ArrayList<>();
+        ArrayList<Course> c2 = new ArrayList<Course>();
         c2.add(new Course("2020FA", "SJ", "CS2003", "Data Structures", "A", 3, ""));
         c2.add(new Course("2021WI", "SJ", "CS2003", "Data Structures", "A-", 3, ""));
         c2.add(new Course("2021FA", "SJ", "ENGL1101", "English", "B", 3, ""));
         t2 = new Transcript(c2);
     }
     
-    // Testing repeatedCourses()
+    // Testing handleRepeatedCourses()
     @Test
-    public void testRemoveRepeatedCourses() {
+    public void testHandelRepeatedCourses() {
         ArrayList<Course> list = t1.getCourseList();
-        ArrayList<Course> filtered = analyzer.repeatedCourses(list);
+        ArrayList<Course> filtered = analyzer.handelRepeatedCourses(list);
 
         assertEquals(3, filtered.size());
         boolean hasLatest = false;
@@ -56,7 +56,7 @@ public class TranscriptServiceTest {
     // Testing countTranscripts()
     @Test
     public void testCountTranscripts() {
-        ArrayList<Transcript> list = new ArrayList<>();
+        ArrayList<Transcript> list = new ArrayList<Transcript>();
         list.add(t1);
         list.add(t2);
 
@@ -65,7 +65,7 @@ public class TranscriptServiceTest {
     //Testing countGrades()
     @Test
     public void testCountGrades() {
-        ArrayList<Transcript> list = new ArrayList<>();
+        ArrayList<Transcript> list = new ArrayList<Transcript>();
         list.add(t1);
         list.add(t2);
 
@@ -79,12 +79,12 @@ public class TranscriptServiceTest {
 
     // Testing getCohortStats() - ALL YEARS
     @Test
-    public void testGetCohortStatsAllYears() {
-        ArrayList<Transcript> list = new ArrayList<>();
+    public void testCalculateCohortStatsAllYears() {
+        ArrayList<Transcript> list = new ArrayList<Transcript>();
         list.add(t1);
         list.add(t2);
 
-        HashMap<String, Integer> stats = analyzer.cohortStats(list, null);
+        HashMap<String, Integer> stats = analyzer.CalculateCohortStats(list, null);
 
         assertEquals(Integer.valueOf(2), stats.get("transcripts"));
         assertEquals(Integer.valueOf(5), stats.get("courses"));
@@ -94,12 +94,12 @@ public class TranscriptServiceTest {
     
     //Testing cohortStats() - Filtered by year
     @Test
-    public void testGetCohortStatsFilteredYear() {
-        ArrayList<Transcript> list = new ArrayList<>();
+    public void testCalculateCohortStatsFilteredYear() {
+        ArrayList<Transcript> list = new ArrayList<Transcript>();
         list.add(t1);
         list.add(t2);
 
-        HashMap<String, Integer> stats = analyzer.cohortStats(list, 2019);
+        HashMap<String, Integer> stats = analyzer.CalculateCohortStats(list, 2019);
 
         assertEquals(Integer.valueOf(1), stats.get("transcripts"));
         assertEquals(Integer.valueOf(3), stats.get("courses"));

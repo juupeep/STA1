@@ -23,21 +23,21 @@ public class TranscriptService {
 	}
 	
 	//removing repeated courses and keeping only the last attempt
-	public ArrayList<Course> repeatedCourses(ArrayList<Course> courses){
-		HashMap<String, Course> map = new HashMap<>();
+	public ArrayList<Course> handelRepeatedCourses(ArrayList<Course> courses){
+		HashMap<String, Course> map = new HashMap<String, Course>();
 
         for (Course c : courses) {
             map.put(c.getCourseNum().toUpperCase(), c); // last attempt overwrites
         }
 
-        return new ArrayList<>(map.values());
+        return new ArrayList<Course>(map.values());
 	}
 	
 	//Count Grades using HashMap
 	public HashMap<String, Integer> countGrades(ArrayList<Transcript> transcript) {
 		HashMap<String, Integer> gradeCount = new HashMap<String, Integer>();
 		for (Transcript t : transcript) {
-			ArrayList<Course> filtered = repeatedCourses(t.getCourseList());
+			ArrayList<Course> filtered = handelRepeatedCourses(t.getCourseList());
 			
 			for(Course c : filtered) {
 				String grades = c.getLetterGrade();
@@ -49,7 +49,7 @@ public class TranscriptService {
 	}
 	
 	//Calculating Cohort stats
-	public HashMap<String, Integer> cohortStats(ArrayList<Transcript> transcripts, Integer year) {
+	public HashMap<String, Integer> CalculateCohortStats(ArrayList<Transcript> transcripts, Integer year) {
 		int transcriptCount = 0;
         int courseCount = 0;
         int transferCount = 0;
@@ -66,11 +66,11 @@ public class TranscriptService {
             transferCount += t.getTransfers();
             coopCount += t.getCountCoops();
 
-            ArrayList<Course> cleanCourses = repeatedCourses(t.getCourseList());
+            ArrayList<Course> cleanCourses = handelRepeatedCourses(t.getCourseList());
             courseCount += cleanCourses.size();
         }
 
-        HashMap<String, Integer> stats = new HashMap<>();
+        HashMap<String, Integer> stats = new HashMap<String, Integer>();
         stats.put("transcripts", transcriptCount);
         stats.put("courses", courseCount);
         stats.put("transfers", transferCount);
