@@ -1,6 +1,4 @@
-package team07.sta.dataaccess;
-
-import team07.sta.model.ProgramConfiguration;
+package team07.sta.model;
 
 public interface ConfigurationReader {
 	public ProgramConfiguration readConfiguration(String filePath); 
