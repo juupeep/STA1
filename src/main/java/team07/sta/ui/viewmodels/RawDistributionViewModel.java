@@ -2,7 +2,7 @@ package team07.sta.ui.viewmodels;
 
 //Contributing Authors: Alfarzana Siddique [als]
 
-import team07.sta.model.Distribution;
+import team07.sta.model.DistributionService;
 import team07.sta.model.RawDistribution;
 import javafx.beans.property.StringProperty;
 
@@ -11,13 +11,11 @@ import java.util.LinkedHashMap;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.FXCollections; 
-import javafx.collections.ObservableList; 
 
-//relation: RawDistribution is a type of ViewModel 
+
 public class RawDistributionViewModel {
 	
-	private final ViewModel viewModel; 
+	private final ViewModel vm; 
 	
 	private final StringProperty courseNum = new SimpleStringProperty("");
 	
@@ -27,8 +25,8 @@ public class RawDistributionViewModel {
 	private final IntegerProperty fails = new SimpleIntegerProperty(0);
 	private final IntegerProperty total = new SimpleIntegerProperty(0);
 	
-	public RawDistributionViewModel(ViewModel viewModel) {
-		this.viewModel = viewModel; 
+	public RawDistributionViewModel(ViewModel vm) {
+		this.vm = vm; 
 	}
 	
 	public StringProperty getCourseNumProperty() {
@@ -58,7 +56,7 @@ public class RawDistributionViewModel {
 	public void generateRaw() { 
 		String course = courseNum.get();
 		
-		DistributionService distService = viewModel.getDistributionService();
+		DistributionService distService = vm.getDistributionService();
 		
 		RawDistribution raw = distService.generateRaw(course);
 		LinkedHashMap<String, Integer> counts = raw.getCount(); 
