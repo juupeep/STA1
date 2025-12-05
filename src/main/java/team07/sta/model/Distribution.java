@@ -42,21 +42,36 @@ public abstract class Distribution {
 	
 	//Method to increment the counts for the specified level.
 	public void increment(String levelName) {
-		//Assuming valid input.
-		counts.put(levelName, counts.get(levelName) + 1);
+		//If the bin name is null or not part of the schema, the increment will not work.
+		if(levelName == null || !counts.containsKey(levelName)) {
+			return;
+		}
+		
+		Integer current = counts.get(levelName);
+		if(current == null) {
+			current = 0;
+		}
+		//In case the levelName is NCR or CR, count them as FAILS and MEETS.
+		if(levelName.equals("NCR")) {
+			levelName = "FAILS";
+		}
+		else if(levelName.equals("CR")) {
+			levelName = "MEETS";
+		}
+		
+		counts.put(levelName, current + 1);
 	}
 	
 	//Method that returns the level with the respective grade from the distribution schema.
 	public String bin(String grade) {
 		DistributionSchema schema = config.getSchema();
-		String result = "";
 		for(String level : schema.getSchema().keySet()) {
 			if(schema.getSchema().get(level).contains(grade)) {
-				result = level;
-				break;
+				return level;
 			}
 		}
-		return result;
+		//Grade does not belong in any bin (eg. CTN).
+		return null;
 	}
 	
 	//Abstract method that needs to be over ridden by RawDistribution and AreaDistribution class.
