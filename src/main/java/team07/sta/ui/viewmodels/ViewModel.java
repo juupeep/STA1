@@ -9,24 +9,28 @@ import java.util.ArrayList;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
-//this import needs to be updated when the transcript reader interface packaging is fixed
-import team07.sta.dataaccess.TranscriptReader;
+import team07.sta.model.TranscriptReader;
 import team07.sta.model.ConfigurationReader;
 
 import team07.sta.model.DistributionService;
 import team07.sta.model.ProgramConfiguration; 
 import team07.sta.model.Transcript; 
 
+
+
 public class ViewModel {
 	
 	private final StringProperty activeScreen = new SimpleStringProperty("Home");
 	
+	//current loaded program configuration
 	private ProgramConfiguration programConfig; 
-	private ArrayList<Transcript> transcripts; 
-	private DistributionService distService; 
 	
-	private final StringProperty configLabel = new SimpleStringProperty("No config loaded");
-	private final StringProperty cohortLabel = new SimpleStringProperty("No cohort selected");
+	//current selected cohort
+	private ArrayList<Transcript> transcripts; 
+	
+	//provides raw + area distribution calculations
+	private DistributionService distService; 
+
 	
 	//Main class passes in XLSXConfigurationReader Object
 	private final ConfigurationReader configReader;
@@ -34,22 +38,16 @@ public class ViewModel {
 	//Main class passes in CSVTranscriptReader Object
 	private final TranscriptReader transcriptReader;
 	
+	//UI purposes: display which cohort + config is selected
+	private final StringProperty configLabel = new SimpleStringProperty("No config loaded");
+	private final StringProperty cohortLabel = new SimpleStringProperty("No cohort selected");
+	
 	public ViewModel(ConfigurationReader configReader, TranscriptReader transcriptReader) {
 		this.transcripts = new ArrayList<Transcript>();
 		
 		this.configReader = configReader; 
 		this.transcriptReader = transcriptReader;
 		
-	}
-	
-	
-	//-- Navigating the Screen --
-	public StringProperty activeScreenProperty() {
-		return activeScreen;
-	}
-		
-	public void goTo(String screenName) {
-		activeScreen.set(screenName);
 	}
 	
 	// -- Loading Configuration File --
@@ -79,7 +77,8 @@ public class ViewModel {
 		rebuildDistributionService();
 	}
 	
-	// -- Helper Methods -- 
+	// need this to refresh the DistributionService object anytime a new configuration is loaded
+	// or if a different transcript cohort is selected
 	public void rebuildDistributionService() {
 		if (programConfig != null && transcripts != null) {
 			distService = new DistributionService (programConfig, transcripts);
@@ -96,6 +95,18 @@ public class ViewModel {
 	
 	public StringProperty cohortLabelProperty() {
 		return cohortLabel; 
+	}
+	
+	//Navigating the screen: different screens exist for 
+	// 1. transcript upload (home)
+	// 2. generating cohort stats 
+	// 3. generating distributions etc..
+	public StringProperty activeScreenProperty() {
+		return activeScreen;
+	}
+		
+	public void goTo(String screenName) {
+		activeScreen.set(screenName);
 	}
 	
  }
