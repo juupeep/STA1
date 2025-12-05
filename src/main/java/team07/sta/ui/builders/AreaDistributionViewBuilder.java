@@ -10,6 +10,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.control.Label;
 import team07.sta.ui.viewmodels.AreaDistributionViewModel;
 
@@ -25,21 +26,22 @@ public class AreaDistributionViewBuilder {
 		
 		VBox vbox = new VBox(15);
 		vbox.setPadding(new Insets(20));
-		vbox.setAlignment(Pos.TOP_RIGHT);
-
+		vbox.setAlignment(Pos.TOP_LEFT);
+		
+		Label areaLabel = new Label ("Course Area: ");
 		TextField input = new TextField(); 
 		input.setPromptText("Enter Course Area");
+		input.setMaxWidth(150);
 		
 		//anything that the user types in is directly sent to the AreaDistributionViewModel 
 		//essentially syncing the UI and ViewModel 
 		input.textProperty().bindBidirectional(vm.getCourseAreaProperty());
 		
+		HBox areaRow = new HBox(10, areaLabel, input);
+		areaRow.setAlignment(Pos.CENTER_LEFT);
+		
 		Button areaButton = new Button("Generate Area");
 		areaButton.setOnAction(e -> vm.generateArea());
-		
-		//D2: figure 4 - this is the input
-		VBox inputBox = new VBox(5);
-		inputBox.getChildren().addAll(new Label("Area:"), input, areaButton);
 		
 		GridPane grid = new GridPane(); 
 		grid.setHgap(10);
@@ -68,13 +70,11 @@ public class AreaDistributionViewBuilder {
         grid.add(fails, 4, 1);
         grid.add(total, 5, 1);
 
-        vbox.getChildren().addAll(inputBox, grid);
+        vbox.getChildren().addAll(areaButton, areaRow, grid);
 		
 		return vbox;
 	}
 	
-
-	// -- Helper Methods -- 
 	  private TextField makeBoundField(IntegerProperty pty) {
 	        TextField field = new TextField();
 	        field.setEditable(false);
