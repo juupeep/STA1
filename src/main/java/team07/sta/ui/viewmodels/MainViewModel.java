@@ -100,6 +100,10 @@ public class MainViewModel {
 		activeScreen.set(screenName);
 	}
 	
+	public ArrayList<Transcript> getTranscripts(){
+		return new ArrayList<Transcript> (transcripts);
+	}
+	
 	public DistributionService getDistributionService() {
 		return distService; 
 	}
