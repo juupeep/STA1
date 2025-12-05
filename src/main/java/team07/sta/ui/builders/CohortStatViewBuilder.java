@@ -9,7 +9,7 @@ import team07.sta.ui.viewmodels.CohortStatViewModel.CohortStatsViewModel;
 
 public class CohortStatViewBuilder {
 
-	    private final CohortStatsViewModel viewModel;
+	    private final CohortStatViewModel viewModel;
 
 	    public CohortStatViewBuilder(CohortStatsViewModel viewModel) {
 	        this.viewModel = viewModel;
