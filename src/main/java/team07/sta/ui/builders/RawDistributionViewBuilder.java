@@ -9,6 +9,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.control.Label;
 
@@ -24,59 +25,60 @@ public class RawDistributionViewBuilder {
 	}
 	
 	public Region build() {
-		VBox vbox = new VBox(10); 
-		vbox.setPadding(new Insets(10));
-		vbox.setAlignment(Pos.TOP_LEFT);
-		
-		Label title = new Label("Raw Distribution");
-		
-		TextField input = new TextField(); 
-		input.setPromptText("Enter Course Number");
-		
-		//anything that the user types in is directly sent to the RawDistributionViewModel 
-		//essentially syncing the UI and ViewModel 
-		input.textProperty().bindBidirectional(vm.getCourseNumProperty());
-		
-		Button rawButton = new Button("Generate Raw");
-		rawButton.setOnAction(e -> vm.generateRaw());
-		
-		TextField exceeds = updateField(vm.getExceedsProperty());
-		TextField meets = updateField(vm.getMeetsProperty());
-		TextField marginal = updateField(vm.getMarginalProperty());
-		TextField fails = updateField(vm.getFailsProperty());
-		TextField total = updateField(vm.getTotalProperty());
-		
-		vbox.getChildren().addAll(
-				
-				title, 
-				makeHBox("Course: ", input, rawButton),
-				makeHBox("Fails: ", fails), 
-				makeHBox("Marginal: ", marginal), 
-				makeHBox("Meets: ", meets),
-				makeHBox("Exceeds: ", exceeds), 
-				makeHBox("N: ", total)	
-				
-		);
-		
-		return vbox;
-	}
-	
-	
 
-	// -- Helper Methods -- 
-	public TextField updateField(IntegerProperty pty) {
-		TextField field = new TextField();
-		field.textProperty().bind(pty.asString());
-		return field; 
-	}
+	    VBox vbox = new VBox(15);
+	    vbox.setPadding(new Insets(20));
+	    vbox.setAlignment(Pos.TOP_LEFT);
+
+	    Label courseLabel = new Label("Course Number:");
+        TextField input = new TextField();
+        input.setPromptText("Enter Course Num");
+        input.setMaxWidth(150);
+
+        input.textProperty().bindBidirectional(vm.getCourseNumProperty());
+
+        HBox courseRow = new HBox(10, courseLabel, input);
+        courseRow.setAlignment(Pos.CENTER_LEFT);
+
+        Button rawButton = new Button("Generate Area");
+        rawButton.setOnAction(e -> vm.generateRaw());
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(8);
+        grid.setPadding(new Insets(10, 0, 0, 0));
+
+        grid.add(new Label(""), 0, 0);
+        grid.add(new Label("EXCEEDS"), 1, 0);
+        grid.add(new Label("MEETS"), 2, 0);
+        grid.add(new Label("MARGINAL"), 3, 0);
+        grid.add(new Label("FAILS"), 4, 0);
+        grid.add(new Label("N"), 5, 0);
+        grid.add(new Label("Count"), 0, 1);
+
+        TextField exceeds = makeBoundField(vm.getExceedsProperty());
+        TextField meets = makeBoundField(vm.getMeetsProperty());
+        TextField marginal = makeBoundField(vm.getMarginalProperty());
+        TextField fails = makeBoundField(vm.getFailsProperty());
+        TextField total = makeBoundField(vm.getTotalProperty());
+
+        grid.add(exceeds, 1, 1);
+        grid.add(meets, 2, 1);
+        grid.add(marginal, 3, 1);
+        grid.add(fails, 4, 1);
+        grid.add(total, 5, 1);
+
+        vbox.getChildren().addAll(rawButton, courseRow, grid);
+
+        return vbox;
+    }
 	
-	public HBox makeHBox(String label, javafx.scene.Node...nodes) {
-		HBox box = new HBox(10); 
-		
-		box.getChildren().add(new Label(label));
-		
-		box.getChildren().addAll(nodes);
-		return box; 
+	private TextField makeBoundField(IntegerProperty pty) {
+		 TextField field = new TextField();
+		 field.setEditable(false);
+		 field.textProperty().bind(pty.asString());
+		 field.setMaxWidth(50);
+		 return field;
 	}
 	
 }
