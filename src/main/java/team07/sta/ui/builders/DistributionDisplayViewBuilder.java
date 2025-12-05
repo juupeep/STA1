@@ -83,7 +83,7 @@ public class DistributionDisplayViewBuilder {
 		vm.loadDefaultConfiguration();
 	}
 	
-	//fa: FileChooser to select the program configuration file. Only xlsx files are allowed.
+	//fa: FileChooser to select the program configuration file. Only .xlsx files are allowed.
 	private void chooseConfigurationFile() {
 		FileChooser fileChooser = new FileChooser();
 		fileChooser.getExtensionFilters().add(
