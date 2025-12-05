@@ -15,7 +15,7 @@ import javafx.beans.property.SimpleStringProperty;
 
 public class RawDistributionViewModel {
 	
-	private final ViewModel vm; 
+	private final MainViewModel vm; 
 	
 	private final StringProperty courseNum = new SimpleStringProperty("");
 	
@@ -25,7 +25,7 @@ public class RawDistributionViewModel {
 	private final IntegerProperty fails = new SimpleIntegerProperty(0);
 	private final IntegerProperty total = new SimpleIntegerProperty(0);
 	
-	public RawDistributionViewModel(ViewModel vm) {
+	public RawDistributionViewModel(MainViewModel vm) {
 		this.vm = vm; 
 	}
 	
