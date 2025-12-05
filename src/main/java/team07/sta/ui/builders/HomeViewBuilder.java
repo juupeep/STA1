@@ -18,6 +18,7 @@ import team07.sta.ui.viewmodels.MainViewModel;
 public class HomeViewBuilder implements Builder<Region>{
 	
 	private final MainViewModel vm;
+	//Label for the name of the folder chosen of transcripts.
 	private final Label lbl;
 	
 	public HomeViewBuilder(MainViewModel vm) {
@@ -28,7 +29,6 @@ public class HomeViewBuilder implements Builder<Region>{
 	
 	@Override
 	public Region build() {
-		
 		lbl.setStyle("-fx-font-colour: blue;");
 		VBox root = new VBox(20);
 		root.setPadding(new Insets(20));
@@ -60,14 +60,15 @@ public class HomeViewBuilder implements Builder<Region>{
 		return btn;
 	}
 	
+	//Method for when choosing the folder of transcripts of a specific year
 	private void chooseCohortFolder() {
 		DirectoryChooser chooser = new DirectoryChooser();
 		chooser.setTitle("Select Transcript Folder");
 		File folder = chooser.showDialog(null);
 		if(folder != null) {
 			vm.loadTranscriptFolder(folder);
+			//Will display the name of the folder.
 			lbl.setText("Loaded transcripts from: " + folder.getName());
 		}
-		
 	}
 }
