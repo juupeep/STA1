@@ -1,15 +1,18 @@
 package team07.sta.ui.builders;
 
+import java.io.File;
+import java.io.IOException;
+
 //Contributing Authors: Alfarzana Siddique [als]
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-
-
+import javafx.stage.FileChooser;
 import team07.sta.ui.viewmodels.AllDistributionsViewModel;
 import team07.sta.ui.viewmodels.AreaDistributionViewModel;
 import team07.sta.ui.viewmodels.MainViewModel;
@@ -40,7 +43,18 @@ public class DistributionDisplayViewBuilder {
 		Button areaButton = new Button("Area Distribution");
 		Button allButton = new Button("All Distribution");
 		
-		
+		//fa: Button to choose the default configuration.
+		Button defaultConfig = new Button("Default Configuration");
+		//fa: Button for the choose an existing configuration file.
+		Button chooseConfig = new Button("Load Configuration");
+		Label configLabel = new Label();
+		configLabel.textProperty().bind(vm.getConfigLabelProperty());
+				
+		//fa: Connecting the buttons to their respective methods
+		chooseConfig.setOnAction(e -> chooseConfigurationFile());
+		defaultConfig.setOnAction( e-> defaultConfigurationFile());
+				
+
 		//als: Handling button action events
 		rawButton.setOnAction(e -> pane.setCenter(buildRawPane()));
 		areaButton.setOnAction(e -> pane.setCenter(buildAreaPane()));
@@ -54,7 +68,26 @@ public class DistributionDisplayViewBuilder {
 		return pane;
 	}
 	
-	
+	private void defaultConfigurationFile() {
+		vm.loadDefaultConfiguration();
+	}
+
+	//fa: FileChooser to select the program configuration file. Only .xlsx files are allowed.
+	private void chooseConfigurationFile() {
+		FileChooser fileChooser = new FileChooser();
+		fileChooser.getExtensionFilters().add(
+				new FileChooser.ExtensionFilter("Excel Files (*xlsx)", "*xlsx"));
+		File file = fileChooser.showOpenDialog(null);
+		if(file != null) {
+			try {
+				vm.loadConfiguration(file);
+			}
+			catch(IOException ex) {
+				ex.printStackTrace();
+			}
+		}
+	}
+
 	//als: Building regions for the buttons
 	private Region buildRawPane() {
 		
