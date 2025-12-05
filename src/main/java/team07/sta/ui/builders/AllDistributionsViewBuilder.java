@@ -31,6 +31,8 @@ public class AllDistributionsViewBuilder {
 		//Creating the table view 
 		TableView<DistributionRow> table = new TableView<DistributionRow>(vm.getRows());
 		
+		//Setting this so the extra column does not show up
+		table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 		
 		// |     | EXCEEDS | MEETS | MARGINAL | FAILS | N |
 		// | KEY |    0    |  0    |     0    |   0   |	  |
@@ -51,6 +53,7 @@ public class AllDistributionsViewBuilder {
 		marginalCol.setCellValueFactory(e -> e.getValue().getMarginalProperty());
 		failsCol.setCellValueFactory(e -> e.getValue().getFailsProperty());
 		totalCol.setCellValueFactory(e -> e.getValue().getTotalProperty());
+
 
 		//Adding the columns to the table
 		table.getColumns().addAll(keyCol, exceedsCol, meetsCol, marginalCol, failsCol, totalCol);
