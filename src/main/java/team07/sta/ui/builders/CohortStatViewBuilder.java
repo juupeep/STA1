@@ -5,13 +5,13 @@ import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import team07.sta.ui.viewmodels.CohortStatViewModel.CohortStatsViewModel;
+import team07.sta.ui.viewmodels.CohortStatViewModel;
 
 public class CohortStatViewBuilder {
 
 	    private final CohortStatViewModel viewModel;
 
-	    public CohortStatViewBuilder(CohortStatsViewModel viewModel) {
+	    public CohortStatViewBuilder(CohortStatViewModel viewModel) {
 	        this.viewModel = viewModel;
 	    }
 
