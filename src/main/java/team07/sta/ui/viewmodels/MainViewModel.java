@@ -18,7 +18,7 @@ import team07.sta.model.Transcript;
 
 
 
-public class ViewModel {
+public class MainViewModel {
 	
 	private final StringProperty activeScreen = new SimpleStringProperty("Home");
 	
@@ -42,7 +42,7 @@ public class ViewModel {
 	private final StringProperty configLabel = new SimpleStringProperty("No config loaded");
 	private final StringProperty cohortLabel = new SimpleStringProperty("No cohort selected");
 	
-	public ViewModel(ConfigurationReader configReader, TranscriptReader transcriptReader) {
+	public MainViewModel(ConfigurationReader configReader, TranscriptReader transcriptReader) {
 		this.transcripts = new ArrayList<Transcript>();
 		
 		this.configReader = configReader; 
