@@ -41,7 +41,7 @@ public class DistributionDisplayViewBuilder {
 		sidebar.setAlignment(Pos.TOP_CENTER);
 		
 		
-		//Top bar showing options related to the program configuration.
+		//fa: Top bar showing options related to the program configuration.
 		HBox topBar = new HBox(15);
 		
 		topBar.setPadding(new Insets(10));
@@ -52,14 +52,14 @@ public class DistributionDisplayViewBuilder {
 		Button areaButton = new Button("Area Distribution");
 		Button allButton = new Button("All Distribution");
 		
-		//Button to choose the default configuration.
+		//fa: Button to choose the default configuration.
 		Button defaultConfig = new Button("Default Configuration");
-		//Button for the choose an existing configuration file.
+		//fa: Button for the choose an existing configuration file.
 		Button chooseConfig = new Button("Load Configuration");
 		Label configLabel = new Label();
 		configLabel.textProperty().bind(vm.getConfigLabelProperty());
 		
-		//Connecting the buttons to their respective methods
+		//fa: Connecting the buttons to their respective methods
 		chooseConfig.setOnAction(e -> chooseConfigurationFile());
 		defaultConfig.setOnAction( e-> defaultConfigurationFile());
 		
@@ -83,7 +83,7 @@ public class DistributionDisplayViewBuilder {
 		vm.loadDefaultConfiguration();
 	}
 	
-	//FileChooser to select the program configuration file. Only xlsx files are allowed.
+	//fa: FileChooser to select the program configuration file. Only xlsx files are allowed.
 	private void chooseConfigurationFile() {
 		FileChooser fileChooser = new FileChooser();
 		fileChooser.getExtensionFilters().add(
