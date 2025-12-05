@@ -88,8 +88,6 @@ public class TranscriptService {
 	            continue;
 	        }
 
-	        //boolean found = false;
-
 	        for (Course c : t.getCourseList()) {
 	            String flag = c.getTransferFlags();
 	            if ("ENG-1".equalsIgnoreCase(flag != null ? flag.trim() : null)) {
