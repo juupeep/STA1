@@ -96,10 +96,7 @@ public class AllDistributionsViewModel {
 		
 		//clear rows to start
 		rows.clear();
-		
-		
-		
-		
+
 		//has an array of row in an array
 		ArrayList<ArrayList<Object>> table = distService.toSave();
 		
@@ -120,10 +117,6 @@ public class AllDistributionsViewModel {
 		}
 	}
 
-	public Node build() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 	
 	//Method that allows the distributions to be saved to an excel file through
 	//the use of the XLSXDistributionWriter class [fa]
