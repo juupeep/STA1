@@ -92,10 +92,6 @@ public class MainViewModel {
 	public StringProperty activeScreenProperty() {
 		return activeScreen;
 	}
-	
-	public String getActiveScreen() {
-		return activeScreen.get();
-	}
 			
 	public void goTo(String screenName) {
 		activeScreen.set(screenName);
