@@ -6,8 +6,6 @@ import java.io.File;
 
 import java.util.ArrayList;
 
-import com.graphbuilder.struc.LinkedList.Node;
-
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
@@ -22,21 +20,21 @@ public class AllDistributionsViewModel {
 	
 	private final MainViewModel vm; 
 	
-	//Observable list of all the rows that'll appear in the UI TableView
+	//Observable list of all the rows that'll appear in the UI TableView [als]
 	private final ObservableList<DistributionRow> rows = FXCollections.observableArrayList();
 	private final DistributionService distService;
 	
-	//inner class to represent one row of the table
-	//can represent a row for either raw distribution or area distribution
+	//inner class to represent one row of the table [als]
+	//can represent a row for either raw distribution or area distribution 
 	//structure will be: 
 	// |     | EXCEEDS | MEETS | MARGINAL | FAILS | N |
 	// | KEY |    0    |  0    |     0    |   0   |	  |
 	public class DistributionRow{
 		
 		
-		//TableView only works with StringProperty and IntegerProperty
-		//So we need this inner class to be able to parse all the Object type rows
-		//As StringProperties and IntegerProperties 
+		//TableView only works with StringProperty and IntegerProperty [als]
+		//So we need this inner class to be able to parse all the Object type rows [als]
+		//As StringProperties and IntegerProperties  [als]
 		private final StringProperty key = new SimpleStringProperty();
 		private final IntegerProperty exceeds = new SimpleIntegerProperty(); 
 		private final IntegerProperty meets = new SimpleIntegerProperty(); 
@@ -68,8 +66,8 @@ public class AllDistributionsViewModel {
 			return total;
 		}
 		
-		//Convert one row of data stored in an ArrayList row returned by DistributionService
-		// this is so that it can be built using TableView
+		//Convert one row of data stored in an ArrayList row returned by DistributionService [als]
+		// this is so that it can be built using TableView [als]
 		public void updateData(ArrayList<Object> data) {
 			key.set(data.get(0).toString());
 			exceeds.set((Integer) data.get(1));
@@ -91,7 +89,7 @@ public class AllDistributionsViewModel {
 		return rows;
 	}
 	
-	//Rebuilding table everytime its called
+	//Rebuilding table everytime its called [als]
 	public void makeRow() {
 		
 		//clear rows to start
