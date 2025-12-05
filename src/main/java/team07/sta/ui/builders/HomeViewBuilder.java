@@ -24,13 +24,13 @@ public class HomeViewBuilder implements Builder<Region>{
 	public HomeViewBuilder(MainViewModel vm) {
 		this.vm = vm;
 		this.lbl = new Label();
-		this.lbl.setStyle("-fx'text-fill: blue;");
+		lbl.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
 	}
 	
 	@Override
 	public Region build() {
 		lbl.setStyle("-fx-font-colour: blue;");
-		VBox root = new VBox(20);
+		VBox root = new VBox(30);
 		root.setPadding(new Insets(20));
 		root.setAlignment(Pos.CENTER);
 		
