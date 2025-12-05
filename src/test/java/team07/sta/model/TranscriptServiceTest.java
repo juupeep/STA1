@@ -84,7 +84,7 @@ public class TranscriptServiceTest {
         list.add(t1);
         list.add(t2);
 
-        HashMap<String, Integer> stats = analyzer.CalculateCohortStats(list, null);
+        HashMap<String, Integer> stats = analyzer.calculateCohortStats(list, null);
 
         assertEquals(Integer.valueOf(2), stats.get("transcripts"));
         assertEquals(Integer.valueOf(5), stats.get("courses"));
@@ -99,12 +99,30 @@ public class TranscriptServiceTest {
         list.add(t1);
         list.add(t2);
 
-        HashMap<String, Integer> stats = analyzer.CalculateCohortStats(list, 2019);
+        HashMap<String, Integer> stats = analyzer.calculateCohortStats(list, 2019);
 
         assertEquals(Integer.valueOf(1), stats.get("transcripts"));
         assertEquals(Integer.valueOf(3), stats.get("courses"));
         assertEquals(Integer.valueOf(1), stats.get("transfers"));
         assertEquals(Integer.valueOf(1), stats.get("coops"));
+    }
+    
+    // Testing countEngStudent()
+    @Test
+    public void testCountEngStudent() {
+        
+        t1.addCourse(
+                new Course("2019FA", "SJ", "ENG001", "ENG 1 Start", "P", 0, "ENG-1")
+        );
+
+
+        ArrayList<Transcript> list = new ArrayList<Transcript>();
+        list.add(t1);
+        list.add(t2);
+
+        int count = analyzer.countEngStudent(list, null);
+
+        assertEquals(1, count);  // Only t1 should count
     }
 }
 

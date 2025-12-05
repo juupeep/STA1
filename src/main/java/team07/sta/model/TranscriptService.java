@@ -1,7 +1,6 @@
 package team07.sta.model;
 
 import java.util.ArrayList;
-import team07.sta.dataaccess.TranscriptReader;
 import java.util.HashMap;
 import java.io.File;
 
@@ -49,7 +48,7 @@ public class TranscriptService {
 	}
 	
 	//Calculating Cohort stats
-	public HashMap<String, Integer> CalculateCohortStats(ArrayList<Transcript> transcripts, Integer year) {
+	public HashMap<String, Integer> calculateCohortStats(ArrayList<Transcript> transcripts, Integer year) {
 		int transcriptCount = 0;
         int courseCount = 0;
         int transferCount = 0;
@@ -75,8 +74,32 @@ public class TranscriptService {
         stats.put("courses", courseCount);
         stats.put("transfers", transferCount);
         stats.put("coops", coopCount);
-
+        stats.put("eng1start", countEngStudent(transcripts, year));
+        
         return stats;
+	}
+	
+	public int countEngStudent(ArrayList<Transcript> transcripts, Integer year) {
+	    int count = 0;
+
+	    for (Transcript t : transcripts) {
+
+	        if (year != null && t.getStartYear() != year) {
+	            continue;
+	        }
+
+	        //boolean found = false;
+
+	        for (Course c : t.getCourseList()) {
+	            String flag = c.getTransferFlags();
+	            if ("ENG-1".equalsIgnoreCase(flag != null ? flag.trim() : null)) {
+	                count++;
+	                break;
+	            }
+	        }
+	       
+	    }
+	    return count;
 	}
 	
 }
