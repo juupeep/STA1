@@ -58,7 +58,7 @@ public class XLSXDistributionWriterTest {
 	    @Test
 	    void testGenerateAllCreatesExcel() {
 	        // Call the single method
-	        writer.generateAll(service, tempFilePath);
+	        writer.writeAllDistributions(service, tempFilePath);
 
 	        File file = new File(tempFilePath);
 	        assertTrue(file.exists(), "Excel file should be created");
