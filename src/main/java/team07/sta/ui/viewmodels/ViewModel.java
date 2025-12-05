@@ -8,8 +8,11 @@ import java.util.ArrayList;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
-import team07.sta.dataaccess.CSVTranscriptReader;
-import team07.sta.dataaccess.XLSXConfigurationReader;
+
+//this import needs to be updated when the transcript reader interface packaging is fixed
+import team07.sta.dataaccess.TranscriptReader;
+import team07.sta.model.ConfigurationReader;
+
 import team07.sta.model.DistributionService;
 import team07.sta.model.ProgramConfiguration; 
 import team07.sta.model.Transcript; 
@@ -25,9 +28,18 @@ public class ViewModel {
 	private final StringProperty configLabel = new SimpleStringProperty("No config loaded");
 	private final StringProperty cohortLabel = new SimpleStringProperty("No cohort selected");
 	
+	//Main class passes in XLSXConfigurationReader Object
+	private final ConfigurationReader configReader;
 	
-	public ViewModel() {
+	//Main class passes in CSVTranscriptReader Object
+	private final TranscriptReader transcriptReader;
+	
+	public ViewModel(ConfigurationReader configReader, TranscriptReader transcriptReader) {
 		this.transcripts = new ArrayList<Transcript>();
+		
+		this.configReader = configReader; 
+		this.transcriptReader = transcriptReader;
+		
 	}
 	
 	
@@ -35,17 +47,15 @@ public class ViewModel {
 	public StringProperty activeScreenProperty() {
 		return activeScreen;
 	}
-	
+		
 	public void goTo(String screenName) {
 		activeScreen.set(screenName);
 	}
 	
 	// -- Loading Configuration File --
 	public void loadConfiguration(File file) throws IOException{
-		
-		XLSXConfigurationReader reader = new XLSXConfigurationReader();
-		
-		programConfig = reader.readConfiguration(file.getAbsolutePath());
+				
+		programConfig = configReader.readConfiguration(file.getAbsolutePath());
 		configLabel.set("Config: " + file.getName());
 		
 		rebuildDistributionService();
@@ -54,8 +64,7 @@ public class ViewModel {
 	
 	public void loadDefaultConfiguration() {
 		
-		XLSXConfigurationReader reader = new XLSXConfigurationReader();
-		programConfig = reader.readConfiguration(null);
+		programConfig = configReader.readConfiguration(null);
 		
 		configLabel.set("Config: Default Configuration");
 		
@@ -65,13 +74,12 @@ public class ViewModel {
 	
 	// -- Loading Transcripts from a Specific Cohort -- 
 	public void loadTranscriptFolder(File folder) {
-		CSVTranscriptReader reader = new CSVTranscriptReader(); 
-		transcripts = reader.readTranscript(folder);
+		transcripts = transcriptReader.readTranscript(folder);
 		cohortLabel.set("Cohort: " + folder.getName());
 		rebuildDistributionService();
 	}
 	
-	// -- Helper Method -- 
+	// -- Helper Methods -- 
 	public void rebuildDistributionService() {
 		if (programConfig != null && transcripts != null) {
 			distService = new DistributionService (programConfig, transcripts);
