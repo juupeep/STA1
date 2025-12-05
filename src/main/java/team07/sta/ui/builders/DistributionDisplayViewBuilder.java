@@ -16,7 +16,10 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
+import team07.sta.ui.viewmodels.AreaDistributionViewModel;
 import team07.sta.ui.viewmodels.MainViewModel;
+import team07.sta.ui.viewmodels.RawDistributionViewModel;
+import team07.sta.ui.viewmodels.AllDistributionsViewModel;
 
 public class DistributionDisplayViewBuilder {
 	
@@ -109,8 +112,8 @@ public class DistributionDisplayViewBuilder {
 	
 	private Node buildAllPane() {
 		
-		AllDistributionViewModel allVM = new AllDistributionViewModel(vm);
-		AllDistributionViewBuilder allVB = new AllDistributionViewBuilder(allVM);
+		AllDistributionsViewModel allVM = new AllDistributionssViewModel(vm);
+		AllDistributionsViewBuilder allVB = new AllDistributionsViewBuilder(allVM);
 		
 		return allVM.build();
 		
