@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 import team07.sta.model.Transcript;
+import team07.sta.model.TranscriptReader;
 import team07.sta.model.Course;
 
 public class CSVTranscriptReader implements TranscriptReader {

@@ -10,6 +10,7 @@ import java.io.File;
 import java.util.ArrayList;
 
 import team07.sta.model.Transcript;
+import team07.sta.model.TranscriptReader;
 import team07.sta.model.Course;
 
 public class TranscriptReaderTest {
