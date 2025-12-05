@@ -1,5 +1,7 @@
 package team07.sta.ui.viewmodels;
 
+//Contributing Author : Areebah Ahmed (ara) 
+
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -49,7 +51,7 @@ public class CohortStatViewModel {
 
 	        Collections.sort(uniqueYears);
 	        availableYears.addAll(uniqueYears);
-
+	        
 	        if (!uniqueYears.isEmpty()) {
 	            selectedYear.set(uniqueYears.get(0));
 	        }

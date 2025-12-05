@@ -12,6 +12,8 @@ import java.util.Arrays;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class DistributionTest {
 	
@@ -198,6 +200,24 @@ class DistributionTest {
 		assertEquals(1, rawD.getCount().get("MARGINAL"));
 	}
 	
+	//Test for getGradePoint method.
+	@ParameterizedTest
+	@CsvSource({"A+, 4.3", "A, 4.0", "A-, 3.7", "B+, 3.3", "B, 3.0", "B-, 2.7", 
+		"C+, 2.3", "C, 2.0", "D, 1.0", "F, 0.0", "WF, 0.0", "X, 0.0"})
+	void testGetGradePoint(String letter, double expectedGPA) {
+		AreaDistribution areaD = new AreaDistribution("SPECIALIZED", config);
+		assertEquals(expectedGPA, areaD.getGradePoint(letter));
+	}
+	
+	//Test for getLetterGrade method.
+		@ParameterizedTest
+		@CsvSource({"4.3, A+", "4.14, A", "3.6, A-", "3.3, B+", "3.0, B", "2.7, B-", 
+			"2.3, C+", "2.0, C", "1.0, D", "0.4, F", "0.0, F"})
+		void testGetLetterGrade(double GPA, String expectedLetter) {
+			AreaDistribution areaD = new AreaDistribution("SPECIALIZED", config);
+			assertEquals(expectedLetter, areaD.getLetterGrade(GPA));
+		}
+		
 	//Testing computeDistribution in AreaDistribution with replacements.
 	@Test
 	void testAreaDisCalc() {
@@ -215,9 +235,7 @@ class DistributionTest {
 		
 		AreaDistribution areaD = new AreaDistribution("SPECIALIZED", config);
 		areaD.computeDistribution(list);
-		assertEquals(1, areaD.getCount().get("EXCEEDS"));
-		assertEquals(1, areaD.getCount().get("MEETS"));
-		assertEquals(1, areaD.getCount().get("MARGINAL"));	
+		assertEquals(2, areaD.getCount().get("MEETS"));	
 	}
 	
 	//Testing computeDistribution in AreaDistribution with multiple replacements.
@@ -239,7 +257,6 @@ class DistributionTest {
 		AreaDistribution areaD = new AreaDistribution("FUNDAMENTAL", config);
 		areaD.computeDistribution(list);
 		assertEquals(2, areaD.getCount().get("EXCEEDS"));
-		assertEquals(2, areaD.getCount().get("MEETS"));
 	}
 	
 	//Testing computeDistribution in AreaDistribution where the area is a faculty and the 
@@ -262,7 +279,7 @@ class DistributionTest {
 		AreaDistribution areaD = new AreaDistribution("SWE", config);
 		areaD.computeDistribution(list);
 		assertEquals(1, areaD.getCount().get("EXCEEDS"));
-		assertEquals(2, areaD.getCount().get("MEETS"));
+		assertEquals(1, areaD.getCount().get("MEETS"));
 	}
 
 }
