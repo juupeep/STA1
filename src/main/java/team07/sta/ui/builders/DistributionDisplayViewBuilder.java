@@ -37,8 +37,8 @@ public class DistributionDisplayViewBuilder {
 		
 		//als: Left sidebar with the three distribution buttons (+ a save button when prompted for 'All Distribution')
 		VBox sidebar = new VBox(15);
-		sidebar.setPadding(new Insets(10));
-		sidebar.setAlignment(Pos.TOP_LEFT);
+		sidebar.setPadding(new Insets(100,10,10,10));
+		sidebar.setAlignment(Pos.TOP_CENTER);
 		
 		
 		//Top bar showing options related to the program configuration.
@@ -100,7 +100,7 @@ public class DistributionDisplayViewBuilder {
 	}
 	
 	
-	//als: building regions for the buttons
+	//als: Building regions for the buttons
 	private Region buildRawPane() {
 		
 		RawDistributionViewModel rawVM = new RawDistributionViewModel(vm);
