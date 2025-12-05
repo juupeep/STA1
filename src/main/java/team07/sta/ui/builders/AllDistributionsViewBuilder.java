@@ -1,11 +1,14 @@
 package team07.sta.ui.builders;
 
-//Contributing Author: Alfarzana Siddique[als]
+import java.io.File;
+
+//Contributing Author: Alfarzana Siddique[als], Fariha Mahmood [fa]
 
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import team07.sta.ui.viewmodels.AllDistributionsViewModel;
@@ -27,6 +30,10 @@ public class AllDistributionsViewBuilder {
 		
 		Button generateAllButton = new Button("Generate All");
 		generateAllButton.setOnAction(e -> vm.makeRow());
+		
+		//Button for saving all the distributions [fa].
+		Button saveButton = new Button("Save to File");
+		saveButton.setOnAction(e -> saveToFile());
 		
 		//Creating the table view 
 		TableView<DistributionRow> table = new TableView<DistributionRow>(vm.getRows());
@@ -58,11 +65,23 @@ public class AllDistributionsViewBuilder {
 		//Adding the columns to the table
 		table.getColumns().addAll(keyCol, exceedsCol, meetsCol, marginalCol, failsCol, totalCol);
 		
-		//Adding them to the VBox 
-		vbox.getChildren().addAll(generateAllButton, table);
+		//Adding them to the VBox (including the save button) [fa] + [als]
+		vbox.getChildren().addAll(generateAllButton, saveButton, table);
 
 		return vbox;
 
 	}
 	
+	//Method that uses fileChooser to save the file as an excel file [fa]
+	private void saveToFile() {
+		FileChooser chooser = new FileChooser();
+		chooser.setTitle("Save Distribution File");
+		chooser.getExtensionFilters().add(
+				new FileChooser.ExtensionFilter("Excel Files (*.xlsx)", "*xlsx"));
+		
+		File file = chooser.showSaveDialog(null);
+		if(file != null) {
+			vm.saveAllDistribution(file);
+		}
+	}
 }

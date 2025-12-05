@@ -10,12 +10,12 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
 import team07.sta.model.TranscriptReader;
+import team07.sta.model.TranscriptService;
 import team07.sta.model.ConfigurationReader;
 
 import team07.sta.model.DistributionService;
 import team07.sta.model.ProgramConfiguration; 
-import team07.sta.model.Transcript; 
-
+import team07.sta.model.Transcript;
 
 
 public class MainViewModel {
@@ -27,10 +27,13 @@ public class MainViewModel {
 	
 	//current selected cohort
 	private ArrayList<Transcript> transcripts; 
+	private File transcriptFolder;
 	
 	//provides raw + area distribution calculations
 	private DistributionService distService; 
-
+	
+	//provides transcript parsing
+	private TranscriptService transcriptService;
 	
 	//Main class passes in XLSXConfigurationReader Object
 	private final ConfigurationReader configReader;
@@ -47,6 +50,8 @@ public class MainViewModel {
 		
 		this.configReader = configReader; 
 		this.transcriptReader = transcriptReader;
+		
+		this.transcriptService = new TranscriptService();
 		
 	}
 	
@@ -72,8 +77,12 @@ public class MainViewModel {
 	
 	//Loading Transcripts from a Specific Cohort
 	public void loadTranscriptFolder(File folder) {
-		transcripts = transcriptReader.readTranscript(folder);
-		cohortLabel.set("Cohort: " + folder.getName());
+		this.transcriptFolder = folder; 
+		
+		this.transcripts = transcriptService.loadTranscripts(transcriptReader, folder);
+		
+		cohortLabel.set("Cohort :" + folder.getName());
+		
 		rebuildDistributionService();
 	}
 	
@@ -93,8 +102,16 @@ public class MainViewModel {
 		return activeScreen;
 	}
 			
+	public String getActiveScreen() {
+		return activeScreen.get();
+	}
+	
 	public void goTo(String screenName) {
 		activeScreen.set(screenName);
+	}
+	
+	public ArrayList<Transcript> getTranscripts(){
+		return new ArrayList<Transcript> (transcripts);
 	}
 	
 	public DistributionService getDistributionService() {
