@@ -50,7 +50,7 @@ public class ViewModel {
 		
 	}
 	
-	// -- Loading Configuration File --
+	//Loading Configuration File
 	public void loadConfiguration(File file) throws IOException{
 				
 		programConfig = configReader.readConfiguration(file.getAbsolutePath());
@@ -70,19 +70,31 @@ public class ViewModel {
 		
 	}
 	
-	// -- Loading Transcripts from a Specific Cohort -- 
+	//Loading Transcripts from a Specific Cohort
 	public void loadTranscriptFolder(File folder) {
 		transcripts = transcriptReader.readTranscript(folder);
 		cohortLabel.set("Cohort: " + folder.getName());
 		rebuildDistributionService();
 	}
 	
-	// need this to refresh the DistributionService object anytime a new configuration is loaded
+	// Need this to refresh the DistributionService object anytime a new configuration is loaded
 	// or if a different transcript cohort is selected
 	public void rebuildDistributionService() {
 		if (programConfig != null && transcripts != null) {
 			distService = new DistributionService (programConfig, transcripts);
 		}
+	}
+	
+	//Navigating the screen: different screens exist for 
+	// 1. transcript upload (home)
+	// 2. generating cohort stats 
+	// 3. generating distributions etc..
+	public StringProperty activeScreenProperty() {
+		return activeScreen;
+	}
+			
+	public void goTo(String screenName) {
+		activeScreen.set(screenName);
 	}
 	
 	public DistributionService getDistributionService() {
@@ -96,17 +108,5 @@ public class ViewModel {
 	public StringProperty cohortLabelProperty() {
 		return cohortLabel; 
 	}
-	
-	//Navigating the screen: different screens exist for 
-	// 1. transcript upload (home)
-	// 2. generating cohort stats 
-	// 3. generating distributions etc..
-	public StringProperty activeScreenProperty() {
-		return activeScreen;
-	}
-		
-	public void goTo(String screenName) {
-		activeScreen.set(screenName);
-	}
-	
+
  }
