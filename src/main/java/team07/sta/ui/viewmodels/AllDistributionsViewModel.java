@@ -129,7 +129,7 @@ public class AllDistributionsViewModel {
 	//the use of the XLSXDistributionWriter class [fa]
 	public void saveAllDistribution(File outputFile) {
 		XLSXDistributionWriter writer = new XLSXDistributionWriter();
-		writer.generateAll(distService, outputFile.getAbsolutePath());
+		writer.writeAllDistributions(distService, outputFile.getAbsolutePath());
 	}
 	
 }

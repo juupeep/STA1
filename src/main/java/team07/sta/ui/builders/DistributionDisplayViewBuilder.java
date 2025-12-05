@@ -10,6 +10,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
@@ -38,6 +39,11 @@ public class DistributionDisplayViewBuilder {
 		sidebar.setPadding(new Insets(100,10,10,10));
 		sidebar.setAlignment(Pos.TOP_CENTER);
 		
+		//fa: Top bar showing options related to the program configuration.
+		HBox topBar = new HBox(15);
+				
+		topBar.setPadding(new Insets(10));
+		topBar.setAlignment(Pos.CENTER);
 		//als: Buttons for sidebar
 		Button rawButton = new Button ("Raw Distribution");
 		Button areaButton = new Button("Area Distribution");
@@ -63,8 +69,10 @@ public class DistributionDisplayViewBuilder {
 		//als: Add to sidebar
 		sidebar.getChildren().addAll(rawButton, areaButton, allButton);
 		
-		
+		//fa: Add to topbar
+		topBar.getChildren().addAll(configLabel, defaultConfig, chooseConfig);
 		pane.setLeft(sidebar);		
+		pane.setTop(topBar);
 		return pane;
 	}
 	
