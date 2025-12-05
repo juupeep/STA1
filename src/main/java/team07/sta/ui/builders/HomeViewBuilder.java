@@ -24,7 +24,7 @@ public class HomeViewBuilder implements Builder<Region>{
 	public HomeViewBuilder(MainViewModel vm) {
 		this.vm = vm;
 		this.lbl = new Label();
-		lbl.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+		//lbl.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
 	}
 	
 	@Override
