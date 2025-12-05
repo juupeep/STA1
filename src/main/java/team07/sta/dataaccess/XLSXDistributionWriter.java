@@ -18,142 +18,90 @@ import java.util.ArrayList;
 
 public class XLSXDistributionWriter implements DistributionWriter {
 
-  private static final String DEFAULT_OUTPUT_PATH =
-          "src/main/java/team07/sta/dataaccess/GeneratedDistributions.xlsx";
+	    private static final String DEFAULT_OUTPUT_PATH = "Distributions.xlsx";
 
-  // Write Raw distributions to Excel
-  public void writeRawDistributions(ArrayList<RawDistribution> rawList, String filePath) {
-      if (filePath == null || filePath.isEmpty()) filePath = DEFAULT_OUTPUT_PATH;
+	    public void generateAll(DistributionService service, String filePath) {
+	        if (filePath == null || filePath.isEmpty()) filePath = DEFAULT_OUTPUT_PATH;
 
-      try (Workbook workbook = new XSSFWorkbook();
-           FileOutputStream fout = new FileOutputStream(filePath)) {
-          
-      	//Creates a new sheet called Raw Distribution
-          Sheet sheet = workbook.createSheet("Raw Distributions");
-          int rowIndex = 0;
+	        //Generate all distributions
+	        ArrayList<Distribution> all = service.generateAll();
+	        ArrayList<RawDistribution> rawList = new ArrayList<RawDistribution>();
+	        ArrayList<AreaDistribution> areaList = new ArrayList<AreaDistribution>();
 
-          // Creates header row
-          Row header = sheet.createRow(rowIndex++);
-          header.createCell(0).setCellValue("Course");
-          header.createCell(1).setCellValue("A");
-          header.createCell(2).setCellValue("B");
-          header.createCell(3).setCellValue("C");
-          header.createCell(4).setCellValue("N");
+	        for (Distribution d : all) {
+	            if (d instanceof RawDistribution) {
+	            	rawList.add((RawDistribution) d);
+	            }
+	            else if (d instanceof AreaDistribution) {
+	            	areaList.add((AreaDistribution) d);
+	            }
+	        }
 
-          // Writes raw distribution values to the sheet with row by row
-          for (RawDistribution d : rawList) {
-              Row row = sheet.createRow(rowIndex++);
-              row.createCell(0).setCellValue(d.getKey());
-              int col = 1;
-              for (Integer count : d.getCount().values()) {
-                  row.createCell(col++).setCellValue(count);
-              }
-          }
+	        try (Workbook workbook = new XSSFWorkbook();
+	             FileOutputStream fos = new FileOutputStream(filePath)) {
 
-          workbook.write(fout);
+	            //Creating RAW sheet
+	            Sheet rawSheet = workbook.createSheet("Raw Distributions");
+	            int rowIndex = 0;
 
-      } catch (IOException e) {
-          e.printStackTrace();
-      }
-  }
+	            // Write header
+	            Row headerRaw = rawSheet.createRow(rowIndex++);
+	            headerRaw.createCell(0).setCellValue("Course");
+	            int colIndex = 1;
+	            if (!rawList.isEmpty()) {
+	                for (String level : rawList.get(0).getCount().keySet()) {
+	                    headerRaw.createCell(colIndex++).setCellValue(level);
+	                }
+	                headerRaw.createCell(colIndex).setCellValue("N");
+	            }
 
-  // Write Area distributions to Excel
-  public void writeAreaDistributions(ArrayList<AreaDistribution> areaList, String filePath) {
-      if (filePath == null || filePath.isEmpty()) filePath = DEFAULT_OUTPUT_PATH;
+	            // Write data in the rows
+	            for (RawDistribution d : rawList) {
+	                Row row = rawSheet.createRow(rowIndex++);
+	                row.createCell(0).setCellValue(d.getKey());
+	                colIndex = 1;
+	                int total = 0;
+	                for (Integer count : d.getCount().values()) {
+	                    row.createCell(colIndex++).setCellValue(count);
+	                    total += count;
+	                }
+	                row.createCell(colIndex).setCellValue(total);
+	            }
 
-      try (Workbook workbook = new XSSFWorkbook();
-           FileOutputStream fout = new FileOutputStream(filePath)) {
+	            //AREA sheet
+	            Sheet areaSheet = workbook.createSheet("Area Distributions");
+	            rowIndex = 0;
 
-          Sheet sheet = workbook.createSheet("Area Distributions");
-          int rowIndex = 0;
+	            // Write header
+	            Row headerArea = areaSheet.createRow(rowIndex++);
+	            headerArea.createCell(0).setCellValue("Area");
+	            colIndex = 1;
+	            if (!areaList.isEmpty()) {
+	                for (String level : areaList.get(0).getCount().keySet()) {
+	                    headerArea.createCell(colIndex++).setCellValue(level);
+	                }
+	                headerArea.createCell(colIndex).setCellValue("N");
+	            }
 
-          //Creates header row
-          Row header = sheet.createRow(rowIndex++);
-          header.createCell(0).setCellValue("Area");
-          header.createCell(1).setCellValue("A");
-          header.createCell(2).setCellValue("B");
-          header.createCell(3).setCellValue("C");
-          header.createCell(4).setCellValue("N");
+	            // Write data in the rows
+	            for (AreaDistribution d : areaList) {
+	                Row row = areaSheet.createRow(rowIndex++);
+	                row.createCell(0).setCellValue(d.getKey());
+	                colIndex = 1;
+	                int total = 0;
+	                for (Integer count : d.getCount().values()) {
+	                    row.createCell(colIndex++).setCellValue(count);
+	                    total += count;
+	                }
+	                row.createCell(colIndex).setCellValue(total);
+	            }
 
-          // Writes Area distribution values to the sheet with row by row
-          for (AreaDistribution d : areaList) {
-              Row row = sheet.createRow(rowIndex++);
-              row.createCell(0).setCellValue(d.getKey());
-              int col = 1;
-              for (Integer count : d.getCount().values()) {
-                  row.createCell(col++).setCellValue(count);
-              }
-          }
+	            // Save workbook
+	            workbook.write(fos);
 
-          workbook.write(fout);
-
-      } catch (IOException e) {
-          e.printStackTrace();
-      }
-  }
-
-// Write all distributions in a single sheet
-  public void writeAllDistributions(DistributionService service, String filePath) {
-      if (filePath == null || filePath.isEmpty()) {
-      	filePath = DEFAULT_OUTPUT_PATH;
-      }
-
-      ArrayList<Distribution> all = service.generateAll();
-      ArrayList<RawDistribution> rawList = new ArrayList<RawDistribution>();
-      ArrayList<AreaDistribution> areaList = new ArrayList<AreaDistribution>();
-
-      // Separate by type
-      for (Distribution d : all) {
-          if (d instanceof RawDistribution) {
-          	rawList.add((RawDistribution) d);
-          }
-          else if (d instanceof AreaDistribution) {
-          	areaList.add((AreaDistribution) d);
-          }
-      }
-
-      try (Workbook workbook = new XSSFWorkbook();
-           FileOutputStream fout = new FileOutputStream(filePath)) {
-
-          // Single sheet for all distributions
-          Sheet allSheet = workbook.createSheet("All Distributions");
-          int rowIndex = 0;
-
-          // Header row
-          Row header = allSheet.createRow(rowIndex++);
-          header.createCell(0).setCellValue("Type");  // RAW or AREA
-          header.createCell(1).setCellValue("Key");   // Course or Area
-          header.createCell(2).setCellValue("A");
-          header.createCell(3).setCellValue("B");
-          header.createCell(4).setCellValue("C");
-          header.createCell(5).setCellValue("N");
-
-          // Write RawDistributions
-          for (RawDistribution d : rawList) {
-              Row row = allSheet.createRow(rowIndex++);
-              row.createCell(0).setCellValue("RAW");
-              row.createCell(1).setCellValue(d.getKey());
-              int col = 2;
-              for (Integer count : d.getCount().values()) {
-                  row.createCell(col++).setCellValue(count);
-              }
-          }
-
-          // Write AreaDistributions
-          for (AreaDistribution d : areaList) {
-              Row row = allSheet.createRow(rowIndex++);
-              row.createCell(0).setCellValue("AREA");
-              row.createCell(1).setCellValue(d.getKey());
-              int col = 2;
-              for (Integer count : d.getCount().values()) {
-                  row.createCell(col++).setCellValue(count);
-              }
-          }
-
-          workbook.write(fout);
-
-      } catch (IOException e) {
-          e.printStackTrace();
-      }
-  }
+	        } catch (IOException e) {
+	            e.printStackTrace();
+	        }
+	    }
+	
 }

@@ -1,88 +1,92 @@
 package team07.sta.dataaccess;
 
 //Contributing Authors: Adeeba(ADA) 3783784
+
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
+
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import team07.sta.model.*;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.util.ArrayList;
+import java.io.IOException;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class XLSXDistributionWriterTest {
+public class XLSXDistributionWriterTest {
 
-    private XLSXDistributionWriter writer;
-    private final String filePath = "src/main/java/team07/sta/dataaccess/GeneratedDistributions.xlsx";
-    private ProgramConfiguration programConfig;
-    private ArrayList<Transcript> transcripts;
+	    private DistributionWriter writer;
+	    private DistributionService service;
+	    private String tempFilePath = "test_distributions.xlsx";
 
-    @BeforeEach
-    void setUp() {
-        writer = new XLSXDistributionWriter();
+	    @BeforeEach
+	    void setUp() {
+	        // Setup DistributionSchema
+	        DistributionSchema schema = new DistributionSchema(); // default: EXCEEDS, MEETS, MARGINAL, FAILS
 
-        // Set up schema
-        DistributionSchema schema = new DistributionSchema();
-        programConfig = new ProgramConfiguration(schema);
+	        // Setup ProgramConfiguration
+	        ProgramConfiguration config = new ProgramConfiguration(schema);
+	        config.addCourseConfig(new CourseConfig("CS101", "Math"));
+	        config.addCourseConfig(new CourseConfig("CS102", "Science"));
 
-        // Set up CourseConfigs
-        programConfig.addCourseConfig(new CourseConfig("CSC101", "SCI"));
-        programConfig.addCourseConfig(new CourseConfig("MATH101", "SCI"));
+	        // Create dummy Courses for transcripts
+	        ArrayList<Course> courses1 = new ArrayList<>();
+	        courses1.add(new Course("2023FA", "FR", "CS101", "Intro to CS", "A", 3, ""));
+	        courses1.add(new Course("2023FA", "FR", "CS102", "Physics", "B", 3, ""));
 
-        // Set up sample transcripts
-        transcripts = new ArrayList<>();
-        ArrayList<Course> courses1 = new ArrayList<>();
-        courses1.add(new Course("2025FA", "FREDERICTON", "CSC101", "Intro to CS", "A", 3, ""));
-        courses1.add(new Course("2025FA", "FREDERICTON", "MATH101", "Calculus I", "B", 3, ""));
-        transcripts.add(new Transcript(courses1));
+	        ArrayList<Course> courses2 = new ArrayList<>();
+	        courses2.add(new Course("2023FA", "FR", "CS101", "Intro to CS", "C", 3, ""));
+	        courses2.add(new Course("2023FA", "FR", "CS102", "Physics", "A", 3, ""));
 
-        ArrayList<Course> courses2 = new ArrayList<>();
-        courses2.add(new Course("2025FA", "FREDERICTON", "CSC101", "Intro to CS", "C", 3, ""));
-        courses2.add(new Course("2025FA", "FREDERICTON", "MATH101", "Calculus I", "A", 3, ""));
-        transcripts.add(new Transcript(courses2));
-    }
+	        // Create Transcripts
+	        ArrayList<Transcript> transcripts = new ArrayList<>();
+	        transcripts.add(new Transcript(courses1));
+	        transcripts.add(new Transcript(courses2));
 
-    @Test
-    void testWriteRawDistributions() {
-        // Generate raw distributions
-        DistributionService service = new DistributionService(programConfig, transcripts);
-        ArrayList<RawDistribution> rawList = new ArrayList<>();
-        rawList.add(service.generateRaw("CSC101"));
-        rawList.add(service.generateRaw("MATH101"));
+	        //Create service and writer
+	        service = new DistributionService(config, transcripts);
+	        writer = new XLSXDistributionWriter();
+	    }
 
-        // Write to Excel
-        writer.writeRawDistributions(rawList, filePath);
+	    @Test
+	    void testGenerateAllCreatesExcel() {
+	        // Call the single method
+	        writer.generateAll(service, tempFilePath);
 
-        // Verify file exists
-        File file = new File(filePath);
-        assertTrue(file.exists(), "Raw distribution file should be created");
-    }
+	        File file = new File(tempFilePath);
+	        assertTrue(file.exists(), "Excel file should be created");
 
-    @Test
-    void testWriteAreaDistributions() {
-        // Generate area distributions
-        DistributionService service = new DistributionService(programConfig, transcripts);
-        ArrayList<AreaDistribution> areaList = new ArrayList<>();
-        areaList.add(service.generateArea("SCI"));
+	        try (FileInputStream fis = new FileInputStream(file);
+	             Workbook workbook = WorkbookFactory.create(fis)) {
 
-        // Write to Excel
-        writer.writeAreaDistributions(areaList, filePath);
+	            // Check sheets exist
+	            Sheet rawSheet = workbook.getSheet("Raw Distributions");
+	            Sheet areaSheet = workbook.getSheet("Area Distributions");
 
-        // Verify file exists
-        File file = new File(filePath);
-        assertTrue(file.exists(), "Area distribution file should be created");
-    }
+	            // Check headers
+	            assertEquals("Course", rawSheet.getRow(0).getCell(0).getStringCellValue());
+	            assertEquals("Area", areaSheet.getRow(0).getCell(0).getStringCellValue());
 
-    @Test
-    void testWriteAllDistributions() {
-        // Use DistributionService to generate all distributions
-        DistributionService service = new DistributionService(programConfig, transcripts);
-
-        // Write all distributions to Excel
-        writer.writeAllDistributions(service, filePath);
-
-        // Verify file exists
-        File file = new File(filePath);
-        assertTrue(file.exists(), "All distributions file should be created");
-    }
+	            // Check some keys
+	            String firstCourseKey = rawSheet.getRow(1).getCell(0).getStringCellValue();
+	            String secondCourseKey = rawSheet.getRow(2).getCell(0).getStringCellValue();
+	            assertEquals("CS101", firstCourseKey);
+	            assertEquals("CS102", secondCourseKey);
+	        } 
+	        catch (IOException e) {
+	            fail("Failed to read generated Excel file: " + e.getMessage());
+	        } 
+	        finally {
+	            // Clean up
+	            if (file.exists()) file.delete();
+	        }
+	    }
+	
 }
