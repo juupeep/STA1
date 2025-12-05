@@ -1,6 +1,8 @@
 package team07.sta.ui.viewmodels;
 
-//Contributing Author: Alfarzana Siddique[als]
+import java.io.File;
+
+//Contributing Author: Alfarzana Siddique[als], Fariha Mahmood [fa]
 
 import java.util.ArrayList;
 
@@ -8,6 +10,7 @@ import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import team07.sta.dataaccess.XLSXDistributionWriter;
 import team07.sta.model.DistributionService;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -19,7 +22,7 @@ public class AllDistributionsViewModel {
 	
 	//Observable list of all the rows that'll appear in the UI TableView
 	private final ObservableList<DistributionRow> rows = FXCollections.observableArrayList();
-	
+	private final DistributionService distService;
 	
 	//inner class to represent one row of the table
 	//can represent a row for either raw distribution or area distribution
@@ -79,6 +82,7 @@ public class AllDistributionsViewModel {
 	
 	public AllDistributionsViewModel(MainViewModel vm) {
 		this.vm = vm; 
+		this.distService = vm.getDistributionService();
 	}
 	
 	public ObservableList<DistributionRow> getRows(){
@@ -91,7 +95,7 @@ public class AllDistributionsViewModel {
 		//clear rows to start
 		rows.clear();
 		
-		DistributionService distService = vm.getDistributionService();
+		
 		
 		
 		//has an array of row in an array
@@ -112,6 +116,13 @@ public class AllDistributionsViewModel {
 			
 			rows.add(row);
 		}
+	}
+	
+	//Method that allows the distributions to be saved to an excel file through
+	//the use of the XLSXDistributionWriter class [fa]
+	public void saveAllDistribution(File outputFile) {
+		XLSXDistributionWriter writer = new XLSXDistributionWriter();
+		writer.generateAll(distService, outputFile.getAbsolutePath());
 	}
 	
 }
