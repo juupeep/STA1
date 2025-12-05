@@ -3,11 +3,8 @@ package team07.sta.ui.builders;
 //Contributing Authors: Fariha Mahmood [fa]
 
 import javafx.stage.DirectoryChooser;
-import javafx.stage.FileChooser;
 
 import java.io.File;
-import java.io.IOException;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -21,44 +18,30 @@ import team07.sta.ui.viewmodels.MainViewModel;
 public class HomeViewBuilder implements Builder<Region>{
 	
 	private final MainViewModel vm;
+	private final Label lbl;
 	
 	public HomeViewBuilder(MainViewModel vm) {
 		this.vm = vm;
+		this.lbl = new Label();
+		this.lbl.setStyle("-fx'text-fill: blue;");
 	}
 	
 	@Override
 	public Region build() {
 		
+		lbl.setStyle("-fx-font-colour: blue;");
 		VBox root = new VBox(20);
 		root.setPadding(new Insets(20));
 		root.setAlignment(Pos.CENTER);
 		
+		//Side menu for all the three buttons
 		root.getChildren().addAll(
-				buildConfigLabel(), buildCohortLabel(), buildLoadConfigButton(),
-				buildLoadCohortButton(), buildDistributionButton(),
-				buildReportButton());
+				buildLoadCohortButton(), buildReportButton(), 
+				buildDistributionButton(), lbl);
 		
 		return root;
 	}
-	
-	private Node buildConfigLabel() {
-		Label configLabel = new Label();
-		configLabel.textProperty().bind(vm.getConfigLabelProperty());
-		return configLabel;
-	}
-	
-	private Node buildCohortLabel() {
-		Label cohortLabel = new Label();
-		cohortLabel.textProperty().bind(vm.cohortLabelProperty());
-		return cohortLabel;
-	}
-	
-	private Node buildLoadConfigButton() {
-		Button btn = new Button("Load Configuration");
-		btn.setOnAction(e -> chooseConfigurationFile());
-		return btn;
-	}
-	
+
 	private Node buildLoadCohortButton() {
 		Button btn = new Button("Load Transcript Folder");
 		btn.setOnAction(e -> chooseCohortFolder());
@@ -77,27 +60,13 @@ public class HomeViewBuilder implements Builder<Region>{
 		return btn;
 	}
 	
-	private void chooseConfigurationFile() {
-		FileChooser fileChooser = new FileChooser();
-		fileChooser.getExtensionFilters().add(
-			new FileChooser.ExtensionFilter("Excel FIles (*xlsx)", "*xlsx"));
-		File file = fileChooser.showOpenDialog(null);
-		if(file != null) {
-			try {
-				vm.loadConfiguration(file);
-			}
-			catch(IOException ex) {
-				ex.printStackTrace();
-			}
-		}
-	}
-	
 	private void chooseCohortFolder() {
 		DirectoryChooser chooser = new DirectoryChooser();
 		chooser.setTitle("Select Transcript Folder");
 		File folder = chooser.showDialog(null);
 		if(folder != null) {
 			vm.loadTranscriptFolder(folder);
+			lbl.setText("Loaded transcripts from: " + folder.getName());
 		}
 		
 	}
