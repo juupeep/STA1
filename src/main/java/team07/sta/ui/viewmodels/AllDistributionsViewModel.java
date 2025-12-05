@@ -22,7 +22,7 @@ public class AllDistributionsViewModel {
 	
 	private final MainViewModel vm; 
 	
-	//Observable list of all the rows that'll appear in the UI TableView
+	//Observable list of all the rows that'll appear in the UI TableView [als]
 	private final ObservableList<DistributionRow> rows = FXCollections.observableArrayList();
 	private final DistributionService distService;
 	
@@ -36,7 +36,7 @@ public class AllDistributionsViewModel {
 		
 		//TableView only works with StringProperty and IntegerProperty
 		//So we need this inner class to be able to parse all the Object type rows
-		//As StringProperties and IntegerProperties 
+		//As StringProperties and IntegerProperties  [als]
 		private final StringProperty key = new SimpleStringProperty();
 		private final IntegerProperty exceeds = new SimpleIntegerProperty(); 
 		private final IntegerProperty meets = new SimpleIntegerProperty(); 
@@ -69,7 +69,7 @@ public class AllDistributionsViewModel {
 		}
 		
 		//Convert one row of data stored in an ArrayList row returned by DistributionService
-		// this is so that it can be built using TableView
+		// this is so that it can be built using TableView [als]
 		public void updateData(ArrayList<Object> data) {
 			key.set(data.get(0).toString());
 			exceeds.set((Integer) data.get(1));
@@ -91,14 +91,11 @@ public class AllDistributionsViewModel {
 		return rows;
 	}
 	
-	//Rebuilding table everytime its called
+	//Rebuilding table everytime its called [als]
 	public void makeRow() {
 		
 		//clear rows to start
 		rows.clear();
-		
-		
-		
 		
 		//has an array of row in an array
 		ArrayList<ArrayList<Object>> table = distService.toSave();
@@ -118,11 +115,6 @@ public class AllDistributionsViewModel {
 			
 			rows.add(row);
 		}
-	}
-
-	public Node build() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 	
 	//Method that allows the distributions to be saved to an excel file through
