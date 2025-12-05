@@ -4,6 +4,8 @@ package team07.sta.ui.viewmodels;
 
 import java.util.ArrayList;
 
+import com.graphbuilder.struc.LinkedList.Node;
+
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
@@ -112,6 +114,11 @@ public class AllDistributionsViewModel {
 			
 			rows.add(row);
 		}
+	}
+
+	public Node build() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 	
 }
