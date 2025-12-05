@@ -14,8 +14,7 @@ import team07.sta.model.ConfigurationReader;
 
 import team07.sta.model.DistributionService;
 import team07.sta.model.ProgramConfiguration; 
-import team07.sta.model.Transcript; 
-
+import team07.sta.model.Transcript;
 
 
 public class MainViewModel {
@@ -93,6 +92,10 @@ public class MainViewModel {
 		return activeScreen;
 	}
 			
+	public String getActiveScreen() {
+		return activeScreen.get();
+	}
+	
 	public void goTo(String screenName) {
 		activeScreen.set(screenName);
 	}
