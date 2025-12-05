@@ -1,6 +1,4 @@
-package team07.sta.dataaccess;
-
-import team07.sta.model.Transcript;
+package team07.sta.model;
 
 import java.io.File;
 import java.util.ArrayList;
