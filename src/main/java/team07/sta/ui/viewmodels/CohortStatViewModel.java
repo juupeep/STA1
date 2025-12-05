@@ -13,9 +13,6 @@ import java.util.Collections;
 import java.util.HashMap;
 	
 public class CohortStatViewModel {
-	
-	public class CohortStatsViewModel {
-
 	    private final TranscriptService transcriptService;
 	    private final ArrayList<Transcript> transcripts;
 	    
@@ -29,8 +26,8 @@ public class CohortStatViewModel {
 	    private final IntegerProperty sjCount        = new SimpleIntegerProperty(0);
 	    private final IntegerProperty engStart = new SimpleIntegerProperty(0);
 	    
-	    public CohortStatsViewModel(TranscriptService service,
-	                                ArrayList<Transcript> transcripts) {
+	    public CohortStatViewModel(TranscriptService service, 
+	    		ArrayList<Transcript> transcripts) {
 
 	        this.transcriptService = service;
 	        this.transcripts = new ArrayList<Transcript>(transcripts);
@@ -120,5 +117,3 @@ public class CohortStatViewModel {
 	    }
 	    
 	}
-}
-
