@@ -40,7 +40,7 @@ public class RawDistributionViewBuilder {
         HBox courseRow = new HBox(10, courseLabel, input);
         courseRow.setAlignment(Pos.CENTER_LEFT);
 
-        Button rawButton = new Button("Generate Area");
+        Button rawButton = new Button("Generate Raw");
         rawButton.setOnAction(e -> vm.generateRaw());
 
         GridPane grid = new GridPane();
