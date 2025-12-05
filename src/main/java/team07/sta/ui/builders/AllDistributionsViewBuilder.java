@@ -28,7 +28,6 @@ public class AllDistributionsViewBuilder {
 		VBox vbox = new VBox(10);
 		vbox.setPadding(new Insets(10));
 		
-		//Button for generating the table for all distributions [als]
 		Button generateAllButton = new Button("Generate All");
 		generateAllButton.setOnAction(e -> vm.makeRow());
 		
@@ -36,17 +35,17 @@ public class AllDistributionsViewBuilder {
 		Button saveButton = new Button("Save to File");
 		saveButton.setOnAction(e -> saveToFile());
 		
-		//Creating the table view [als]
+		//Creating the table view 
 		TableView<DistributionRow> table = new TableView<DistributionRow>(vm.getRows());
 		
-		//Setting this so the extra column does not show up [als]
+		//Setting this so the extra column does not show up
 		table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 		
 		// |     | EXCEEDS | MEETS | MARGINAL | FAILS | N |
 		// | KEY |    0    |  0    |     0    |   0   |	  |
 		
 		
-		//Creating all table columns [als]
+		// Creating all table columns 
 		TableColumn<DistributionRow, String> keyCol = new TableColumn<DistributionRow, String>("");
 		TableColumn<DistributionRow, Number> exceedsCol = new TableColumn<DistributionRow, Number>("EXCEEDS");
 		TableColumn<DistributionRow, Number> meetsCol = new TableColumn<DistributionRow, Number>("MEETS");
@@ -54,7 +53,7 @@ public class AllDistributionsViewBuilder {
 		TableColumn<DistributionRow, Number> failsCol = new TableColumn<DistributionRow, Number>("FAILS");
 		TableColumn<DistributionRow, Number> totalCol = new TableColumn<DistributionRow, Number>("N");
 		
-		//Binding columns to the AllDistributionsViewModel properties [als]
+		// Binding columns to the AllDistributionsViewModel properties
 		keyCol.setCellValueFactory(e -> e.getValue().getKeyProperty());
 		exceedsCol.setCellValueFactory(e -> e.getValue().getExceedsProperty());
 		meetsCol.setCellValueFactory(e -> e.getValue().getMeetsProperty());
@@ -63,7 +62,7 @@ public class AllDistributionsViewBuilder {
 		totalCol.setCellValueFactory(e -> e.getValue().getTotalProperty());
 
 
-		//Adding the columns to the table [als]
+		//Adding the columns to the table
 		table.getColumns().addAll(keyCol, exceedsCol, meetsCol, marginalCol, failsCol, totalCol);
 		
 		//Adding them to the VBox (including the save button) [fa] + [als]

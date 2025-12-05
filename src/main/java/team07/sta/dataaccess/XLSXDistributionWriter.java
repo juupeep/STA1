@@ -20,7 +20,7 @@ public class XLSXDistributionWriter implements DistributionWriter {
 
 	    private static final String DEFAULT_OUTPUT_PATH = "Distributions.xlsx";
 
-	    public void writeAllDistributions(DistributionService service, String filePath) {
+	    public void generateAll(DistributionService service, String filePath) {
 	        if (filePath == null || filePath.isEmpty()) filePath = DEFAULT_OUTPUT_PATH;
 
 	        //Generate all distributions
